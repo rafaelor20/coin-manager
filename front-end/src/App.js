@@ -36,9 +36,9 @@ export default function App() {
         theme="dark"
       />
       <UserProvider>
-        <QueryProvider>
-          <Router>
-            <AndroidBackButtonHandler />
+        <Router>
+          <AndroidBackButtonHandler />
+          <QueryProvider>
             <Routes>
               {/* Public Auth Routes */}
               <Route path="/" element={<SignIn />} />
@@ -132,8 +132,8 @@ export default function App() {
               {/* Catch-all redirect */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-          </Router>
-        </QueryProvider>
+          </QueryProvider>
+        </Router>
       </UserProvider>
     </>
   );
