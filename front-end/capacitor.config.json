@@ -1,0 +1,9 @@
+{
+  "appId": "com.coinmanager.app",
+  "appName": "Coin Manager",
+  "webDir": "build",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

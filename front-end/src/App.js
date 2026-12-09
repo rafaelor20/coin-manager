@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 
 import SignIn from './pages/SignIn';
@@ -18,6 +18,7 @@ import DebtPayment from './pages/payment/debtPayment';
 import { UserProvider } from './contexts/UserContext';
 import QueryProvider from './providers/QueryProvider';
 import useToken from './hooks/useToken';
+import useAndroidBackButton from './hooks/useAndroidBackButton';
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
       <UserProvider>
         <QueryProvider>
           <Router>
+            <AndroidBackButtonHandler />
             <Routes>
               {/* Public Auth Routes */}
               <Route path="/" element={<SignIn />} />
@@ -135,6 +137,18 @@ export default function App() {
       </UserProvider>
     </>
   );
+}
+
+function AndroidBackButtonHandler() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useAndroidBackButton({
+    onNavigateBack: () => navigate(-1),
+    pathname: location.pathname
+  });
+
+  return null;
 }
 
 function ProtectedRouteGuard({ children }) {
