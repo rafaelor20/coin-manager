@@ -24,6 +24,7 @@ import {
   StyledForm
 } from '../../components/Register/styles';
 import saveTransaction from '../../hooks/api/saveTransaction';
+import { useConnectivity } from '../../contexts/ConnectivityContext';
 
 export default function MoneyIn() {
   const [amount, setAmount] = useState('');
@@ -32,10 +33,16 @@ export default function MoneyIn() {
   const [loading, setLoading] = useState(false);
 
   const { saveTransaction: saveTransactionFunction } = saveTransaction();
+  const { isOffline } = useConnectivity();
   const navigate = useNavigate();
 
   const handleSubmit = async(event) => {
     event.preventDefault();
+
+    if (isOffline) {
+      toast.warning('Você está offline. Conecte-se ao servidor para registrar um recebimento.');
+      return;
+    }
 
     const parsedAmount = parseFloat(amount);
     if (isNaN(parsedAmount) || parsedAmount <= 0) {

@@ -1,19 +1,28 @@
-import useAsync from '../useAsync';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import useToken from '../useToken';
+import useUserScope from '../useUserScope';
+import { queryKeys } from '../../lib/queryKeys';
 import * as creditApi from '../../services/creditApi';
 
 export default function saveCredit() {
   const token = useToken();
+  const userScope = useUserScope();
+  const queryClient = useQueryClient();
 
-  const {
-    loading: saveCreditLoading,
-    error: saveCreditError,
-    act: saveCredit
-  } = useAsync((data) => creditApi.storeCredit(data, token), false);
+  const mutation = useMutation(
+    (data) => creditApi.storeCredit(data, token),
+    {
+      onSuccess: () => {
+        if (userScope) {
+          queryClient.invalidateQueries({ queryKey: queryKeys.credits(userScope) });
+        }
+      }
+    }
+  );
 
   return {
-    saveCreditLoading,
-    saveCreditError,
-    saveCredit
+    saveCreditLoading: mutation.isLoading,
+    saveCreditError: mutation.error,
+    saveCredit: (data) => mutation.mutateAsync(data)
   };
 }

@@ -8,6 +8,8 @@ import {
 
 import getCreditById from '../../hooks/api/getCreditById';
 import payCredit from '../../hooks/api/payCredit';
+import { useConnectivity } from '../../contexts/ConnectivityContext';
+import { isNetworkError } from '../../lib/queryClient';
 
 import {
   Container,
@@ -35,32 +37,33 @@ import Header from '../../components/Header';
 import Page from '../../components/Page';
 import Button from '../../components/Form/Button';
 import Input from '../../components/Form/Input';
+import OfflineUnavailableState from '../../components/OfflineUnavailableState';
 
 export default function CreditPayment() {
   const { creditId } = useParams();
   const navigate = useNavigate();
 
-  const [credit, setCredit] = useState(null);
   const [amount, setAmount] = useState('');
-  const [loadingPayment, setLoadingPayment] = useState(false);
 
-  const { useGetCreditById } = getCreditById();
-  const { payCredit: registerPayCredit } = payCredit();
+  const {
+    credit,
+    getCreditByIdError,
+    isError: isCreditError,
+    refetchCredit
+  } = getCreditById(creditId);
+  const { payCredit: registerPayCredit, payCreditLoading } = payCredit();
+  const { isOffline, retryConnection } = useConnectivity();
 
   useEffect(() => {
-    const fetchCredit = async() => {
-      try {
-        const response = await useGetCreditById(creditId);
-        setCredit(response);
-      } catch (error) {
-        toast.error('Erro ao buscar detalhes do empréstimo.');
-      }
-    };
-
-    if (creditId) {
-      fetchCredit();
+    if (
+      isCreditError &&
+      !credit &&
+      !isOffline &&
+      !isNetworkError(getCreditByIdError)
+    ) {
+      toast.error('Erro ao buscar detalhes do empréstimo.');
     }
-  }, [creditId]);
+  }, [isCreditError, credit, isOffline, getCreditByIdError]);
 
   const handleQuickFill = () => {
     if (credit?.amount) {
@@ -70,6 +73,11 @@ export default function CreditPayment() {
 
   const handleSubmit = async(event) => {
     event.preventDefault();
+
+    if (isOffline) {
+      toast.warning('Você está offline. Conecte-se ao servidor para confirmar o recebimento.');
+      return;
+    }
 
     const parsedAmount = parseFloat(amount);
     if (isNaN(parsedAmount) || parsedAmount <= 0) {
@@ -82,14 +90,12 @@ export default function CreditPayment() {
       return;
     }
 
-    setLoadingPayment(true);
     try {
       await registerPayCredit(credit.id, { amount: parsedAmount });
       toast.success('Recebimento/Baixa registrada com sucesso!');
       navigate('/listCredits');
     } catch (error) {
       toast.error('Erro ao processar recebimento: ' + (error.message || ''));
-      setLoadingPayment(false);
     }
   };
 
@@ -105,6 +111,8 @@ export default function CreditPayment() {
     })}`;
   };
 
+  const isUnavailableOffline = !credit && (isOffline || isCreditError);
+
   return (
     <Page>
       <Container>
@@ -115,89 +123,102 @@ export default function CreditPayment() {
         />
 
         <Main>
-          {credit && (
-            <DetailsCard>
-              <HeaderSection>
-                <TitleGroup>
-                  <SectionTitle>Detalhes do Empréstimo</SectionTitle>
-                  <SectionSubtitle>ID #{credit.id}</SectionSubtitle>
-                </TitleGroup>
-                <StatusBadge type="credit">Em Aberto</StatusBadge>
-              </HeaderSection>
+          {isUnavailableOffline ? (
+            <OfflineUnavailableState
+              title="Detalhes do empréstimo indisponíveis offline"
+              description="Este empréstimo ainda não está salvo em cache local. Conecte-se ao servidor para carregar os detalhes."
+              onRetry={() => {
+                retryConnection();
+                refetchCredit();
+              }}
+            />
+          ) : (
+            <>
+              {credit && (
+                <DetailsCard>
+                  <HeaderSection>
+                    <TitleGroup>
+                      <SectionTitle>Detalhes do Empréstimo</SectionTitle>
+                      <SectionSubtitle>ID #{credit.id}</SectionSubtitle>
+                    </TitleGroup>
+                    <StatusBadge type="credit">Em Aberto</StatusBadge>
+                  </HeaderSection>
 
-              <BalanceCard type="credit">
-                <BalanceInfo>
-                  <BalanceLabel>Saldo Restante a Receber</BalanceLabel>
-                  <CurrentAmount type="credit">
-                    {formatCurrency(credit.amount)}
-                  </CurrentAmount>
-                </BalanceInfo>
-              </BalanceCard>
+                  <BalanceCard type="credit">
+                    <BalanceInfo>
+                      <BalanceLabel>Saldo Restante a Receber</BalanceLabel>
+                      <CurrentAmount type="credit">
+                        {formatCurrency(credit.amount)}
+                      </CurrentAmount>
+                    </BalanceInfo>
+                  </BalanceCard>
 
-              <DetailsGrid>
-                <DetailItem>
-                  <DetailLabel>Devedor</DetailLabel>
-                  <DetailValue>{credit.debtor || 'Não informado'}</DetailValue>
-                </DetailItem>
+                  <DetailsGrid>
+                    <DetailItem>
+                      <DetailLabel>Devedor</DetailLabel>
+                      <DetailValue>{credit.debtor || 'Não informado'}</DetailValue>
+                    </DetailItem>
 
-                <DetailItem>
-                  <DetailLabel>Data Prevista</DetailLabel>
-                  <DetailValue>{formattedDate}</DetailValue>
-                </DetailItem>
+                    <DetailItem>
+                      <DetailLabel>Data Prevista</DetailLabel>
+                      <DetailValue>{formattedDate}</DetailValue>
+                    </DetailItem>
 
-                <DetailItem style={{ gridColumn: '1 / -1' }}>
-                  <DetailLabel>Descrição</DetailLabel>
-                  <DetailValue>
-                    {credit.description || 'Sem descrição cadastrada'}
-                  </DetailValue>
-                </DetailItem>
-              </DetailsGrid>
-            </DetailsCard>
-          )}
-
-          <FormCard>
-            <HeaderSection>
-              <TitleGroup>
-                <SectionTitle>Registrar Liquidação / Baixa</SectionTitle>
-                <SectionSubtitle>
-                  Informe o valor recebido (integral ou parcial)
-                </SectionSubtitle>
-              </TitleGroup>
-            </HeaderSection>
-
-            <PaymentForm onSubmit={handleSubmit}>
-              <Input
-                label="Valor Recebido (R$)"
-                type="number"
-                step="0.01"
-                min="0.01"
-                max={credit?.amount || undefined}
-                placeholder="0,00"
-                icon={<FiDollarSign />}
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                required
-              />
-
-              {credit?.amount && (
-                <QuickFillRow>
-                  <QuickFillButton type="button" onClick={handleQuickFill}>
-                    Receber Valor Total ({formatCurrency(credit.amount)})
-                  </QuickFillButton>
-                </QuickFillRow>
+                    <DetailItem style={{ gridColumn: '1 / -1' }}>
+                      <DetailLabel>Descrição</DetailLabel>
+                      <DetailValue>
+                        {credit.description || 'Sem descrição cadastrada'}
+                      </DetailValue>
+                    </DetailItem>
+                  </DetailsGrid>
+                </DetailsCard>
               )}
 
-              <Button
-                type="submit"
-                variant="success"
-                fullWidth
-                loading={loadingPayment}
-                icon={<FiCheckCircle />}
-              >
-                Confirmar Recebimento
-              </Button>
-            </PaymentForm>
-          </FormCard>
+              <FormCard>
+                <HeaderSection>
+                  <TitleGroup>
+                    <SectionTitle>Registrar Liquidação / Baixa</SectionTitle>
+                    <SectionSubtitle>
+                      Informe o valor recebido (integral ou parcial)
+                    </SectionSubtitle>
+                  </TitleGroup>
+                </HeaderSection>
+
+                <PaymentForm onSubmit={handleSubmit}>
+                  <Input
+                    label="Valor Recebido (R$)"
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    max={credit?.amount || undefined}
+                    placeholder="0,00"
+                    icon={<FiDollarSign />}
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    required
+                  />
+
+                  {credit?.amount && (
+                    <QuickFillRow>
+                      <QuickFillButton type="button" onClick={handleQuickFill}>
+                        Receber Valor Total ({formatCurrency(credit.amount)})
+                      </QuickFillButton>
+                    </QuickFillRow>
+                  )}
+
+                  <Button
+                    type="submit"
+                    variant="success"
+                    fullWidth
+                    loading={payCreditLoading}
+                    icon={<FiCheckCircle />}
+                  >
+                    Confirmar Recebimento
+                  </Button>
+                </PaymentForm>
+              </FormCard>
+            </>
+          )}
         </Main>
       </Container>
     </Page>

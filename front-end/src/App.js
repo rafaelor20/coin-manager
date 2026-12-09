@@ -16,6 +16,7 @@ import CreditPayment from './pages/payment/creditPayment';
 import DebtPayment from './pages/payment/debtPayment';
 
 import { UserProvider } from './contexts/UserContext';
+import QueryProvider from './providers/QueryProvider';
 import useToken from './hooks/useToken';
 
 export default function App() {
@@ -34,101 +35,103 @@ export default function App() {
         theme="dark"
       />
       <UserProvider>
-        <Router>
-          <Routes>
-            {/* Public Auth Routes */}
-            <Route path="/" element={<SignIn />} />
-            <Route path="/sign-in" element={<SignIn />} />
-            <Route path="/sign-up" element={<SignUp />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
+        <QueryProvider>
+          <Router>
+            <Routes>
+              {/* Public Auth Routes */}
+              <Route path="/" element={<SignIn />} />
+              <Route path="/sign-in" element={<SignIn />} />
+              <Route path="/sign-up" element={<SignUp />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
 
-            {/* Protected Routes */}
-            <Route
-              path="/home"
-              element={
-                <ProtectedRouteGuard>
-                  <Home />
-                </ProtectedRouteGuard>
-              }
-            />
+              {/* Protected Routes */}
+              <Route
+                path="/home"
+                element={
+                  <ProtectedRouteGuard>
+                    <Home />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            <Route
-              path="/moneyIn"
-              element={
-                <ProtectedRouteGuard>
-                  <MoneyIn />
-                </ProtectedRouteGuard>
-              }
-            />
+              <Route
+                path="/moneyIn"
+                element={
+                  <ProtectedRouteGuard>
+                    <MoneyIn />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            <Route
-              path="/moneyOut"
-              element={
-                <ProtectedRouteGuard>
-                  <MoneyOut />
-                </ProtectedRouteGuard>
-              }
-            />
+              <Route
+                path="/moneyOut"
+                element={
+                  <ProtectedRouteGuard>
+                    <MoneyOut />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            <Route
-              path="/credit"
-              element={
-                <ProtectedRouteGuard>
-                  <Credit />
-                </ProtectedRouteGuard>
-              }
-            />
+              <Route
+                path="/credit"
+                element={
+                  <ProtectedRouteGuard>
+                    <Credit />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            <Route
-              path="/debt"
-              element={
-                <ProtectedRouteGuard>
-                  <Debt />
-                </ProtectedRouteGuard>
-              }
-            />
+              <Route
+                path="/debt"
+                element={
+                  <ProtectedRouteGuard>
+                    <Debt />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            <Route
-              path="/creditPayment/:creditId"
-              element={
-                <ProtectedRouteGuard>
-                  <CreditPayment />
-                </ProtectedRouteGuard>
-              }
-            />
+              <Route
+                path="/creditPayment/:creditId"
+                element={
+                  <ProtectedRouteGuard>
+                    <CreditPayment />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            <Route
-              path="/debtPayment/:debtId"
-              element={
-                <ProtectedRouteGuard>
-                  <DebtPayment />
-                </ProtectedRouteGuard>
-              }
-            />
+              <Route
+                path="/debtPayment/:debtId"
+                element={
+                  <ProtectedRouteGuard>
+                    <DebtPayment />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            <Route
-              path="/listCredits"
-              element={
-                <ProtectedRouteGuard>
-                  <ListCredits />
-                </ProtectedRouteGuard>
-              }
-            />
+              <Route
+                path="/listCredits"
+                element={
+                  <ProtectedRouteGuard>
+                    <ListCredits />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            <Route
-              path="/listDebts"
-              element={
-                <ProtectedRouteGuard>
-                  <ListDebts />
-                </ProtectedRouteGuard>
-              }
-            />
+              <Route
+                path="/listDebts"
+                element={
+                  <ProtectedRouteGuard>
+                    <ListDebts />
+                  </ProtectedRouteGuard>
+                }
+              />
 
-            {/* Catch-all redirect */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Router>
+              {/* Catch-all redirect */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Router>
+        </QueryProvider>
       </UserProvider>
     </>
   );

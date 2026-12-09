@@ -1,19 +1,28 @@
-import useAsync from '../useAsync';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import useToken from '../useToken';
+import useUserScope from '../useUserScope';
+import { queryKeys } from '../../lib/queryKeys';
 import * as debtsApi from '../../services/debtApi';
 
 export default function saveDebt() {
   const token = useToken();
+  const userScope = useUserScope();
+  const queryClient = useQueryClient();
 
-  const {
-    loading: saveDebtLoading,
-    error: saveDebtError,
-    act: saveDebt
-  } = useAsync((data) => debtsApi.storeDebt(data, token), false);
+  const mutation = useMutation(
+    (data) => debtsApi.storeDebt(data, token),
+    {
+      onSuccess: () => {
+        if (userScope) {
+          queryClient.invalidateQueries({ queryKey: queryKeys.debts(userScope) });
+        }
+      }
+    }
+  );
 
   return {
-    saveDebtLoading,
-    saveDebtError,
-    saveDebt
+    saveDebtLoading: mutation.isLoading,
+    saveDebtError: mutation.error,
+    saveDebt: (data) => mutation.mutateAsync(data)
   };
 }

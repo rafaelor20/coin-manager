@@ -14,7 +14,9 @@ export default function StatCards({
   totalIncome = 0,
   totalExpense = 0,
   totalCredits = 0,
-  totalDebts = 0
+  totalDebts = 0,
+  isOffline = false,
+  isSyncing = false
 }) {
   const formatValue = (val) => {
     const num = Number(val) || 0;
@@ -43,7 +45,13 @@ export default function StatCards({
           <HeroStatusBadge isPositive={isPositive}>
             {isPositive ? 'Posição Positiva' : 'Posição Devedora'}
           </HeroStatusBadge>
-          <HeroSubtext>Atualizado em tempo real</HeroSubtext>
+          <HeroSubtext>
+            {isOffline
+              ? 'Exibindo últimos dados em cache'
+              : isSyncing
+                ? 'Sincronizando dados...'
+                : 'Atualizado em tempo real'}
+          </HeroSubtext>
         </HeroFooter>
       </HeroCard>
 

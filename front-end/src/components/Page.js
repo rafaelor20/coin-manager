@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import ConnectivityBanner from './ConnectivityBanner';
 import useToken from '../hooks/useToken';
 
 export default function Page({
@@ -23,6 +24,7 @@ export default function Page({
       {shouldShowNav && <Navbar />}
 
       <MainContent maxWidth={maxWidth} hasNav={shouldShowNav}>
+        <ConnectivityBanner />
         {children}
       </MainContent>
 

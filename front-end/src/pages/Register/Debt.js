@@ -25,6 +25,7 @@ import {
   StyledForm
 } from '../../components/Register/styles';
 import saveDebt from '../../hooks/api/saveDebt';
+import { useConnectivity } from '../../contexts/ConnectivityContext';
 
 export default function Debt() {
   const [amount, setAmount] = useState('');
@@ -34,6 +35,7 @@ export default function Debt() {
   const [loading, setLoading] = useState(false);
 
   const { saveDebt: saveDebtFunction } = saveDebt();
+  const { isOffline } = useConnectivity();
   const navigate = useNavigate();
 
   // Get tomorrow's date string for input min attribute
@@ -50,6 +52,11 @@ export default function Debt() {
 
   const handleSubmit = async(event) => {
     event.preventDefault();
+
+    if (isOffline) {
+      toast.warning('Você está offline. Conecte-se ao servidor para registrar uma dívida.');
+      return;
+    }
 
     const parsedAmount = parseFloat(amount);
     if (isNaN(parsedAmount) || parsedAmount <= 0) {

@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { toast } from 'react-toastify';
 import getCredits from '../../hooks/api/getCredits';
+import { useConnectivity } from '../../contexts/ConnectivityContext';
+import { isNetworkError } from '../../lib/queryClient';
 
 import {
   Container,
@@ -16,36 +18,38 @@ import {
 import Page from '../../components/Page';
 import CreditContainer from '../../components/Lists/CreditHistory';
 import Header from '../../components/Header';
+import OfflineUnavailableState from '../../components/OfflineUnavailableState';
 
 export default function ListCredits() {
-  const { useGetCredits } = getCredits();
-  const [credits, setCredits] = useState([]);
-  const [currentAmount, setCurrentAmount] = useState(0);
+  const {
+    credits: rawCredits,
+    getCreditsError,
+    isError: isCreditsError,
+    refetchCredits
+  } = getCredits();
+  const { isOffline, retryConnection } = useConnectivity();
+
+  const hasCreditsData = Array.isArray(rawCredits);
+  const credits = useMemo(
+    () => (hasCreditsData ? rawCredits : []),
+    [hasCreditsData, rawCredits]
+  );
 
   useEffect(() => {
-    const fetchCredits = async() => {
-      try {
-        const response = await useGetCredits();
-        if (Array.isArray(response)) {
-          setCredits(response);
-        }
-      } catch (error) {
-        toast.error('Erro ao buscar lista de empréstimos concedidos.');
-      }
-    };
-
-    fetchCredits();
-  }, []);
-
-  useEffect(() => {
-    if (Array.isArray(credits)) {
-      const sum = credits.reduce(
-        (total, credit) => total + (Number(credit.amount) || 0),
-        0
-      );
-      setCurrentAmount(sum);
+    if (
+      isCreditsError &&
+      !hasCreditsData &&
+      !isOffline &&
+      !isNetworkError(getCreditsError)
+    ) {
+      toast.error('Erro ao buscar lista de empréstimos concedidos.');
     }
-  }, [credits]);
+  }, [isCreditsError, hasCreditsData, isOffline, getCreditsError]);
+
+  const currentAmount = useMemo(
+    () => credits.reduce((total, credit) => total + (Number(credit.amount) || 0), 0),
+    [credits]
+  );
 
   const formatCurrency = (val) => {
     const num = Number(val) || 0;
@@ -54,6 +58,8 @@ export default function ListCredits() {
       maximumFractionDigits: 2
     })}`;
   };
+
+  const isUnavailableOffline = !hasCreditsData && (isOffline || isCreditsError);
 
   return (
     <Page>
@@ -77,7 +83,18 @@ export default function ListCredits() {
               </SummaryCount>
             </SummaryBanner>
 
-            <CreditContainer credits={credits} />
+            {isUnavailableOffline ? (
+              <OfflineUnavailableState
+                title="Empréstimos indisponíveis offline"
+                description="Esta lista ainda não foi carregada localmente. Restabeleça a conexão para visualizar seus empréstimos concedidos."
+                onRetry={() => {
+                  retryConnection();
+                  refetchCredits();
+                }}
+              />
+            ) : (
+              <CreditContainer credits={credits} />
+            )}
           </Content>
         </Main>
       </Container>
