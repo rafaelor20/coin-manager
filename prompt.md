@@ -27,7 +27,7 @@
 
 ## Task 2 — Corrigir interpolação de `DATABASE_URL` nos `.env` de Docker e teste
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Evitar que comandos do Prisma CLI rodando em containers recebam `DATABASE_URL` literal com `${POSTGRES_USER}` (já que `env_file` do Docker Compose não expande variáveis).
 
