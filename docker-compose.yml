@@ -16,6 +16,20 @@ services:
       timeout: 5s
       retries: 5
 
+  migrate:
+    container_name: coin_manager_migrate
+    build:
+      context: ./back-end
+      target: builder
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - back-end/.env.compose
+    command: >
+      sh -c "npx prisma migrate deploy && npx prisma db seed"
+
   node:
     container_name: coin_manager_backend
     build: ./back-end
@@ -25,6 +39,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     env_file:
       - back-end/.env.compose
 

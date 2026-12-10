@@ -47,7 +47,7 @@
 
 ## Task 3 — Subir migrations e seed automaticamente no `docker-compose.yml`
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Fazer com que qualquer pessoa consiga rodar o projeto do zero com um único comando `docker compose up --build` (sem precisar de scripts `.sh`, funcionando em Linux, macOS e Windows).
 
