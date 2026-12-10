@@ -13,12 +13,11 @@ ARG REACT_APP_API_BASE_URL=/api
 ENV REACT_APP_API_BASE_URL=$REACT_APP_API_BASE_URL
 RUN npm run build
 
-# Stage 2: Minimal production image containing only the built static assets
-FROM alpine:3.19
+# Stage 2: Production runtime serving static assets with Nginx
+FROM nginx:mainline-alpine
 
-WORKDIR /var/www/html
-
-# Copy build artifacts from builder stage
+# Copy build artifacts and Nginx configuration
 COPY --from=builder /app/build /var/www/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-CMD ["tail", "-f", "/dev/null"]
+EXPOSE 80

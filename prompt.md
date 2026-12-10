@@ -72,7 +72,7 @@
 
 ## Task 4 — Corrigir `REACT_APP_API_BASE_URL` no build Docker do front-end
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Garantir que o build Docker do front-end use a URL correta da API (via proxy `/api` do Nginx) em vez de vazar `front-end/.env.local` (`http://localhost:5000`).
 
@@ -96,7 +96,7 @@
 
 ## Task 5 — Unificar `react` e `nginx` em uma única imagem multi-stage
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Remover o container ocioso `react` (`tail -f /dev/null`) e o volume nomeado `react-volume` (que retém builds antigos no Docker mesmo após `--build`).
 

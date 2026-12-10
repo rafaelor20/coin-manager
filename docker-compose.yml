@@ -44,28 +44,17 @@ services:
     env_file:
       - back-end/.env.compose
 
-  react:
-    container_name: coin_manager_react
+  frontend:
+    container_name: coin_manager_frontend
     build:
       context: ./front-end
       args:
         REACT_APP_API_BASE_URL: ${REACT_APP_API_BASE_URL:-/api}
-    volumes:
-      - react-volume:/var/www/html
-
-  nginx:
-    container_name: coin_manager_nginx
-    build: ./nginx
     restart: always
     ports:
       - 8080:80
-    volumes:
-      - react-volume:/var/www/html
     depends_on:
-      - postgres
       - node
-      - react
 
 volumes:
   postgres-volume:
-  react-volume:
