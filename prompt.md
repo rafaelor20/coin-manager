@@ -120,7 +120,7 @@
 
 ## Task 6 — Isolar os testes em container para não derrubar a aplicação principal
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Permitir rodar `./run-tests.sh` sem precisar parar a aplicação em desenvolvimento e remover alertas de sintaxe obsoleta.
 

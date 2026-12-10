@@ -1,8 +1,5 @@
 #!/bin/bash
 
-echo "=== Parando containers da aplicação principal para evitar conflito de portas ==="
-docker compose down
-
 echo "=== Executando testes automatizados ==="
 docker compose -f docker-compose-test.yml up --build --exit-code-from node-test
 TEST_EXIT_CODE=$?

@@ -1,11 +1,11 @@
-version: "3.9"
+name: coin-manager-test
 services:
   postgres-test:
     image: postgres:17-alpine
     container_name: coin_manager_db_test
     restart: always
     ports:
-      - "5433:5432"
+      - "${TEST_DB_PORT:-5434}:5432"
     env_file:
       - ./back-end/.env.test
     volumes:
