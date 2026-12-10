@@ -143,7 +143,7 @@
 
 ## Task 7 — Parametrizar portas no `docker-compose.yml`
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Evitar bloqueios para quem já tem serviços rodando nas portas `8080`, `5000` ou `5433` na máquina local.
 
