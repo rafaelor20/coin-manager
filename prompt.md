@@ -212,7 +212,7 @@
 
 ## Task 10 — Reestruturar a documentação (`README.md` raiz e dos subprojetos)
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Permitir que uma pessoa que nunca viu o projeto entenda pré-requisitos, rode a aplicação em menos de 1 minuto e saiba onde encontrar cada recurso.
 

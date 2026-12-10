@@ -1,16 +1,14 @@
 # coin-manager-back
 
-Back-end for coin manager, a personal finance app.
+Back-end API for Coin Manager, a personal finance management app.
 
 ## About
 
-coin manager is personal finance management app that provides a simple
-way to streamline your finances, tracking your income and expenses
+Coin Manager is a personal finance management app that provides a simple way to streamline your finances, tracking your income, expenses, debts, and credits.
 
-## Diagram Classes
+## Class Diagram
 
 ```mermaid
-
 classDiagram
     class User {
         +id: Int
@@ -62,64 +60,73 @@ classDiagram
     User "1" --o "1..*" Transaction : has
     User "1" --o "1..*" UserDebt : has
     User "1" --o "1..*" UserCredit : has
-
-
 ```
 
-## How to run for development
+## Prerequisites
 
-1. Clone this repository
-2. Install all dependencies
+- **Node.js 20** (see [.nvmrc](.nvmrc))
+- **Docker Compose v2** (`docker compose`) for PostgreSQL
+
+## How to Run for Local Development
+
+1. Start PostgreSQL from the repository root:
 
 ```bash
-docker-compose up -d postgres
+docker compose up -d postgres
 ```
+
+2. Install dependencies, generate the Prisma client, run migrations, and seed the database:
 
 ```bash
 cd back-end
+npm ci
+npx prisma generate
+npm run dev:migration:run
+npm run dev:seed
 ```
 
-```bash
-npm i
-```
-
-6. Run the back-end in a development environment:
+3. Start the development server:
 
 ```bash
 npm run dev
 ```
 
-## How to run tests
+Useful local endpoints:
+- Healthcheck: `http://localhost:5000/health`
+- Swagger API Docs: `http://localhost:5000/docs`
 
-1. At the root folder of this project, run the two commands below:
+> **Note:** `MAIL_*` and `FRONTEND_URL` variables in `.env.local` / `.env.compose` are optional and only needed for sending password-reset emails via SMTP.
+
+## How to Run Tests
+
+From the repository root, run the automated test suite in an isolated container stack (does not affect the running app):
 
 ```bash
-docker-compose -f docker-compose-test.yml up -d
-docker-compose -f docker-compose-test.yml logs -f node-test
+./run-tests.sh
 ```
 
-## Building and starting for production
+Or directly via Docker Compose:
+
+```bash
+docker compose -f docker-compose-test.yml up --build --exit-code-from node-test
+docker compose -f docker-compose-test.yml down -v
+```
+
+## Building and Starting for Production
 
 ```bash
 cd back-end
-```
-
-```bash
 npm run build
 npm start
 ```
 
-## Running migrations or generate prisma clients
+## Running Migrations and Seed Commands
 
-Before running migrations make sure you have a postgres db running based using the comand:
+Make sure PostgreSQL is running first (`docker compose up -d postgres`):
 
-```bash
-docker-compose up -d postgres
-```
-
-- `npm run dev:migration:run` - run migrations for local environment by loading envs from .env.local file.
-- `npm run compose:migration:run` - run migrations for docker-compose environment by loading envs from .env.compose file.
-- `npm run test:migration:run` - the same, but for test environment by loading envs from .env.test file.
-- `npm run dev:migration:generate -- --name ATOMIC_OPERATION_NAME` - generate and run migration and prisma client for local environment. Replace `ATOMIC_OPERATION_NAME` by the name of the migration you want to generate.
-- `npm run dev:seed` - seed the database with info on the seed.ts file using .env.local.
-- `npm run compose:seed` - seed the database using .env.compose.
+- `npm run dev:migration:run` — apply migrations using `.env.local`.
+- `npm run compose:migration:run` — apply migrations using `.env.compose`.
+- `npm run test:migration:run` — apply migrations using `.env.test`.
+- `npm run dev:migration:generate -- --name ATOMIC_OPERATION_NAME` — generate and apply a new migration locally.
+- `npm run dev:seed` — run the idempotent seed script using `.env.local`.
+- `npm run compose:seed` — run the idempotent seed script using `.env.compose`.
