@@ -189,7 +189,7 @@
 
 ## Task 9 — Limpar arquivos e dependências órfãs que geram confusão
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Remover artefatos não utilizados que fazem alguém novo pensar que o projeto exige serviços extras (como Redis) ou sujam o repositório.
 
