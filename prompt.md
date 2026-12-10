@@ -165,7 +165,7 @@
 
 ## Task 8 — Padronizar versões de Node e lockfiles para desenvolvimento local
 
-- [ ] Concluída
+- [x] Concluída
 
 **Objetivo:** Tornar previsível e reproduzível rodar `back-end` e `front-end` fora do Docker e acelerar builds dentro do Docker.
 

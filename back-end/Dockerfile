@@ -9,7 +9,7 @@ WORKDIR /usr/src
 COPY package*.json ./
 COPY prisma ./prisma/
 
-RUN npm install
+RUN npm ci
 
 COPY . .
 
@@ -25,7 +25,7 @@ WORKDIR /usr/src
 COPY package*.json ./
 COPY prisma ./prisma/
 
-RUN npm install --omit=dev
+RUN npm ci --omit=dev
 
 # Stage 3: Production runtime
 FROM node:20-alpine AS runner

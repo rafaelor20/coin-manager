@@ -4,8 +4,8 @@ FROM node:16-alpine AS builder
 WORKDIR /app
 
 # Install project dependencies
-COPY package*.json ./
-RUN npm install
+COPY package*.json .npmrc ./
+RUN npm ci
 
 # Copy source files and create production build
 COPY . .
