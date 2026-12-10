@@ -1,17 +1,17 @@
 import { PrismaClient } from '@prisma/client';
-import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
-const JWT_SECRET = process.env.JWT_SECRET;
+export async function seed(client: PrismaClient = prisma) {
+  const existingMainUser = await client.user.findUnique({
+    where: { email: 'user@test.com' },
+  });
 
-async function main() {
-  const hashedMainPassword = await bcrypt.hash('qwerasdf', 12);
-  const hashedPassword1 = await bcrypt.hash('user1Password123', 12);
-  const hashedPassword2 = await bcrypt.hash('user2Password456', 12);
+  if (!existingMainUser) {
+    const hashedMainPassword = await bcrypt.hash('qwerasdf', 12);
 
-  const mainUser = await prisma.user.create({
+    await client.user.create({
     data: {
       email: 'user@test.com',
       password: hashedMainPassword,
@@ -139,7 +139,16 @@ async function main() {
     },
   });
 
-  const user1 = await prisma.user.create({
+  }
+
+  const existingUser1 = await client.user.findUnique({
+    where: { email: 'user1@example.com' },
+  });
+
+  if (!existingUser1) {
+    const hashedPassword1 = await bcrypt.hash('user1Password123', 12);
+
+    await client.user.create({
     data: {
       email: 'user1@example.com',
       password: hashedPassword1,
@@ -267,7 +276,16 @@ async function main() {
     },
   });
 
-  const user2 = await prisma.user.create({
+  }
+
+  const existingUser2 = await client.user.findUnique({
+    where: { email: 'user2@example.com' },
+  });
+
+  if (!existingUser2) {
+    const hashedPassword2 = await bcrypt.hash('user2Password456', 12);
+
+    await client.user.create({
     data: {
       email: 'user2@example.com',
       password: hashedPassword2,
@@ -376,14 +394,17 @@ async function main() {
       },
     },
   });
+  }
 }
 
-main()
-  .then(async () => {
-    await prisma.$disconnect();
-  })
-  .catch(async (e) => {
-    console.error(e);
-    await prisma.$disconnect();
-    process.exit(1);
-  });
+if (require.main === module) {
+  seed()
+    .then(async () => {
+      await prisma.$disconnect();
+    })
+    .catch(async (e) => {
+      console.error(e);
+      await prisma.$disconnect();
+      process.exit(1);
+    });
+}
