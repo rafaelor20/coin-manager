@@ -9,6 +9,8 @@ RUN npm install
 
 # Copy source files and create production build
 COPY . .
+ARG REACT_APP_API_BASE_URL=/api
+ENV REACT_APP_API_BASE_URL=$REACT_APP_API_BASE_URL
 RUN npm run build
 
 # Stage 2: Minimal production image containing only the built static assets

@@ -46,7 +46,10 @@ services:
 
   react:
     container_name: coin_manager_react
-    build: ./front-end
+    build:
+      context: ./front-end
+      args:
+        REACT_APP_API_BASE_URL: ${REACT_APP_API_BASE_URL:-/api}
     volumes:
       - react-volume:/var/www/html
 
