@@ -1,0 +1,2 @@
+timestamp,total_conns,active,idle,idle_in_tx,waiting_locks
+2026-12-14T12:24:59Z,4,0,4,0,0

@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+x-cache: MISS
+Date: Mon, 14 Dec 2026 13:09:32 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+

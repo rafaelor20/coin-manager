@@ -1,0 +1,21 @@
+name: coin-manager-perf
+
+services:
+  node:
+    image: coin-manager-node:latest
+    pull_policy: if_not_present
+    container_name: perf_node
+    restart: unless-stopped
+    ports:
+      - "15000:5000"
+      - "19100:9100"
+    env_file:
+      - ../back-end/.env.compose
+    environment:
+      - DATABASE_URL=${PERF_DATABASE_URL:-postgresql://postgres:root@postgres:5432/coin_manager?schema=public}
+      - PROBE_OUT=/probe-out/runtime_metrics.jsonl
+      - UV_THREADPOOL_SIZE=${PERF_UV_POOL:-4}
+    command: ["node", "--require", "/probe/probe.js", "--cpu-prof", "--cpu-prof-dir=/probe-out", "dist/server.js"]
+    volumes:
+      - ./runtime-probe:/probe:ro
+      - ./results/stage3:/probe-out

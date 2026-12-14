@@ -1,0 +1,18 @@
+ calls | total_ms | mean_ms | max_ms |  rows   |                                                query                                                 
+-------+----------+---------+--------+---------+------------------------------------------------------------------------------------------------------
+  1554 |  3555.60 |   2.288 |  7.935 | 3275381 | SELECT "public"."Transaction"."id", "public"."Transaction"."userId", "public"."Transaction"."entity"
+  4842 |   851.25 |   0.176 |  1.549 |    4842 | SELECT "public"."Session"."id", "public"."Session"."userId", "public"."Session"."token", "public"."S
+  1373 |    60.43 |   0.044 |  0.178 |   28866 | SELECT "public"."Debt"."id", "public"."Debt"."userId", "public"."Debt"."description", "public"."Debt
+   428 |    50.63 |   0.118 |  0.299 |     428 | INSERT INTO "public"."Transaction" ("userId","entity","description","amount","createdAt") VALUES ($1
+  1059 |    46.76 |   0.044 |  0.121 |   23625 | SELECT "public"."Credit"."id", "public"."Credit"."userId", "public"."Credit"."description", "public"
+   428 |    16.65 |   0.039 |  0.107 |     428 | SELECT "public"."User"."id", "public"."User"."password", "public"."User"."email", "public"."User"."c
+   431 |    14.48 |   0.034 |  0.071 |     431 | SELECT 1 FROM ONLY "public"."User" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x
+   428 |    11.34 |   0.026 |  0.076 |     428 | SELECT "public"."Transaction"."id", "public"."Transaction"."userId", "public"."Transaction"."entity"
+     3 |     0.55 |   0.182 |  0.252 |       3 | INSERT INTO "public"."Session" ("userId","token","createdAt") VALUES ($1,$2,$3) RETURNING "public"."
+   431 |     0.46 |   0.001 |  0.003 |       0 | BEGIN
+    65 |     0.43 |   0.007 |  0.010 |      65 | SELECT $1
+   431 |     0.28 |   0.001 |  0.002 |       0 | COMMIT
+     3 |     0.14 |   0.046 |  0.060 |       3 | SELECT "public"."User"."id", "public"."User"."email", "public"."User"."password" FROM "public"."User
+     3 |     0.12 |   0.039 |  0.051 |       3 | SELECT "public"."Session"."id", "public"."Session"."userId", "public"."Session"."token", "public"."S
+(14 rows)
+

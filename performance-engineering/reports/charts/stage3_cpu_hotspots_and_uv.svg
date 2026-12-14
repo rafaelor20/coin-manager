@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" style="font-family:Inter,system-ui,-apple-system,sans-serif;background:#0f172a;border-radius:10px">
+  <rect width="900" height="400" fill="#0f172a" rx="10"/>
+  <text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Etapa 3 — V8 CPU Hotspots e Impacto de UV_THREADPOOL_SIZE no bcrypt</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">jsonwebtoken@9 createPublicKey consome 64% da CPU ativa da main thread; UV=12 dobra RPS de login (+113.5%)</text>
+  <rect x="190" y="85" width="290" height="240" fill="#1e293b" rx="6"/>
+  <text x="335" y="75" fill="#f8fafc" font-size="13" font-weight="600" text-anchor="middle">Hotspots de CPU Ativa (V8 --cpu-prof)</text>
+  <text x="180" y="109.0" fill="#f8fafc" font-size="11" text-anchor="end">jwt createPublicKey</text>
+  <rect x="196" y="97.0" width="192.0" height="16" fill="#f87171" rx="3"/>
+  <text x="394.0" y="109.0" fill="#f87171" font-size="11" font-weight="600">64.0%</text>
+  <text x="180" y="149.0" fill="#f8fafc" font-size="11" text-anchor="end">JSON.stringify</text>
+  <rect x="196" y="137.0" width="16.8" height="16" fill="#fbbf24" rx="3"/>
+  <text x="218.8" y="149.0" fill="#fbbf24" font-size="11" font-weight="600">5.6%</text>
+  <text x="180" y="189.0" fill="#f8fafc" font-size="11" text-anchor="end">Prisma Engine IPC</text>
+  <rect x="196" y="177.0" width="15.6" height="16" fill="#c084fc" rx="3"/>
+  <text x="217.6" y="189.0" fill="#c084fc" font-size="11" font-weight="600">5.2%</text>
+  <text x="180" y="229.0" fill="#f8fafc" font-size="11" text-anchor="end">Network writev</text>
+  <rect x="196" y="217.0" width="4.2" height="16" fill="#38bdf8" rx="3"/>
+  <text x="206.2" y="229.0" fill="#38bdf8" font-size="11" font-weight="600">1.4%</text>
+  <text x="180" y="269.0" fill="#f8fafc" font-size="11" text-anchor="end">Garbage Collector</text>
+  <rect x="196" y="257.0" width="3.0" height="16" fill="#22d3ee" rx="3"/>
+  <text x="205.0" y="269.0" fill="#22d3ee" font-size="11" font-weight="600">1.0%</text>
+  <text x="180" y="309.0" fill="#f8fafc" font-size="11" text-anchor="end">Outros (Express/JS)</text>
+  <rect x="196" y="297.0" width="68.4" height="16" fill="#94a3b8" rx="3"/>
+  <text x="270.4" y="309.0" fill="#94a3b8" font-size="11" font-weight="600">22.8%</text>
+  <rect x="540" y="85" width="320" height="240" fill="#1e293b" rx="6"/>
+  <text x="700" y="75" fill="#f8fafc" font-size="13" font-weight="600" text-anchor="middle">POST /auth/sign-in (20 VUs): UV=4 vs UV=12</text>
+  <text x="550" y="120" fill="#94a3b8" font-size="11">RPS (UV=4)</text>
+  <rect x="645" y="107" width="79.7" height="18" fill="#f87171" rx="3"/>
+  <text x="731.7" y="120" fill="#f87171" font-size="11" font-weight="600">18.4 RPS</text>
+  <text x="550" y="172" fill="#94a3b8" font-size="11">RPS (UV=12)</text>
+  <rect x="645" y="159" width="170.3" height="18" fill="#4ade80" rx="3"/>
+  <text x="822.3" y="172" fill="#4ade80" font-size="11" font-weight="600">39.3 RPS (+114%)</text>
+  <text x="550" y="224" fill="#94a3b8" font-size="11">Med ms (UV=4)</text>
+  <rect x="645" y="211" width="175.5" height="18" fill="#fbbf24" rx="3"/>
+  <text x="827.5" y="224" fill="#fbbf24" font-size="11" font-weight="600">1080 ms</text>
+  <text x="550" y="276" fill="#94a3b8" font-size="11">Med ms (UV=12)</text>
+  <rect x="645" y="263" width="78.3" height="18" fill="#38bdf8" rx="3"/>
+  <text x="730.3" y="276" fill="#38bdf8" font-size="11" font-weight="600">482 ms (-55%)</text>
+</svg>

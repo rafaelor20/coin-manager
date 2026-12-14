@@ -1,0 +1,16 @@
+BEGIN
+  id   
+-------
+ 40077
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+ERROR:  deadlock detected
+DETAIL:  Process 6018 waits for ShareLock on transaction 6441; blocked by process 6019.
+Process 6019 waits for ShareLock on transaction 6440; blocked by process 6018.
+HINT:  See server log for query details.
+CONTEXT:  while locking tuple (455,60) in relation "Debt"

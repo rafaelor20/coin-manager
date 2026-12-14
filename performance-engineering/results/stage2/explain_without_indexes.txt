@@ -1,0 +1,89 @@
+=== EXPLAIN (ANALYZE, BUFFERS) — without_indexes ===
+
+--- Q1: Session lookup by token (authenticateToken) ---
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.00..1445.11 rows=1 width=96) (actual time=3.975..3.976 rows=1 loops=1)
+   Buffers: shared hit=820
+   ->  Seq Scan on "Session"  (cost=0.00..1445.11 rows=1 width=96) (actual time=3.974..3.975 rows=1 loops=1)
+         Filter: (token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc5NzI1MzA2M30.gdgvf07dyBaOK4WcFT-bEI5rWlbeLlUppMJd_S23mAY'::text)
+         Rows Removed by Filter: 50008
+         Buffers: shared hit=820
+ Planning:
+   Buffers: shared hit=97
+ Planning Time: 0.750 ms
+ Execution Time: 4.016 ms
+(10 rows)
+
+
+--- Q2: Transaction historic by userId (GET /transactions/historic) ---
+                                                  QUERY PLAN                                                   
+---------------------------------------------------------------------------------------------------------------
+ Seq Scan on "Transaction"  (cost=0.00..2498.21 rows=510 width=65) (actual time=0.014..6.593 rows=525 loops=1)
+   Filter: ("userId" = 1)
+   Rows Removed by Filter: 100052
+   Buffers: shared hit=1241
+ Planning:
+   Buffers: shared hit=79
+ Planning Time: 0.624 ms
+ Execution Time: 6.679 ms
+(8 rows)
+
+
+--- Q3: Unpaid Debts by userId (GET /debts) ---
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Seq Scan on "Debt"  (cost=0.00..956.90 rows=20 width=55) (actual time=0.015..3.780 rows=21 loops=1)
+   Filter: ((NOT paid) AND ("userId" = 1))
+   Rows Removed by Filter: 40051
+   Buffers: shared hit=456
+ Planning:
+   Buffers: shared hit=87
+ Planning Time: 0.678 ms
+ Execution Time: 3.853 ms
+(8 rows)
+
+
+--- Q4: All Debts by userId (GET /debts/all) ---
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Seq Scan on "Debt"  (cost=0.00..956.90 rows=40 width=55) (actual time=0.013..2.672 rows=24 loops=1)
+   Filter: ("userId" = 1)
+   Rows Removed by Filter: 40048
+   Buffers: shared hit=456
+ Planning:
+   Buffers: shared hit=81
+ Planning Time: 0.607 ms
+ Execution Time: 2.734 ms
+(8 rows)
+
+
+--- Q5: Unpaid Credits by userId (GET /credits) ---
+                                              QUERY PLAN                                               
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on "Credit"  (cost=0.00..956.95 rows=20 width=55) (actual time=0.015..2.942 rows=23 loops=1)
+   Filter: ((NOT paid) AND ("userId" = 1))
+   Rows Removed by Filter: 40053
+   Buffers: shared hit=456
+ Planning:
+   Buffers: shared hit=89
+ Planning Time: 0.620 ms
+ Execution Time: 3.000 ms
+(8 rows)
+
+
+--- Q6: User lookup by reset token (POST /auth/reset-password) ---
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.00..30.54 rows=1 width=61) (actual time=0.113..0.113 rows=0 loops=1)
+   Buffers: shared hit=18
+   ->  Seq Scan on "User"  (cost=0.00..30.54 rows=1 width=61) (actual time=0.112..0.113 rows=0 loops=1)
+         Filter: (token = '9999'::text)
+         Rows Removed by Filter: 1003
+         Buffers: shared hit=18
+ Planning:
+   Buffers: shared hit=88
+ Planning Time: 0.712 ms
+ Execution Time: 0.137 ms
+(10 rows)
+

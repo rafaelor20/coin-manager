@@ -1,0 +1,881 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/baseline-ramp.js
+        output: -
+
+     scenarios: (100.00%) 6 scenarios, 450 max VUs, 2m10s max duration (incl. graceful stop):
+              * tier_10: 10 looping VUs for 15s (gracefulStop: 30s)
+              * tier_25: 25 looping VUs for 15s (startTime: 17s, gracefulStop: 30s)
+              * tier_50: 50 looping VUs for 15s (startTime: 34s, gracefulStop: 30s)
+              * tier_100: 100 looping VUs for 15s (startTime: 51s, gracefulStop: 30s)
+              * tier_150: 150 looping VUs for 15s (startTime: 1m8s, gracefulStop: 30s)
+              * tier_200: 200 looping VUs for 15s (startTime: 1m25s, gracefulStop: 30s)
+
+
+running (0m01.0s), 010/450 VUs, 17 complete and 0 interrupted iterations
+tier_10    [   2% ] 10 VUs   00.3s/15s
+tier_25  • [   0% ] waiting  16.7s
+tier_50  • [   0% ] waiting  33.7s
+tier_100 • [   0% ] waiting  50.7s
+tier_150 • [   0% ] waiting  1m07.7s
+tier_200 • [   0% ] waiting  1m24.7s
+
+running (0m02.0s), 010/450 VUs, 126 complete and 0 interrupted iterations
+tier_10    [   8% ] 10 VUs   01.3s/15s
+tier_25  • [   0% ] waiting  15.7s
+tier_50  • [   0% ] waiting  32.7s
+tier_100 • [   0% ] waiting  49.7s
+tier_150 • [   0% ] waiting  1m06.7s
+tier_200 • [   0% ] waiting  1m23.7s
+
+running (0m03.0s), 010/450 VUs, 219 complete and 0 interrupted iterations
+tier_10    [  15% ] 10 VUs   02.3s/15s
+tier_25  • [   0% ] waiting  14.7s
+tier_50  • [   0% ] waiting  31.7s
+tier_100 • [   0% ] waiting  48.7s
+tier_150 • [   0% ] waiting  1m05.7s
+tier_200 • [   0% ] waiting  1m22.7s
+
+running (0m04.0s), 010/450 VUs, 325 complete and 0 interrupted iterations
+tier_10    [  22% ] 10 VUs   03.3s/15s
+tier_25  • [   0% ] waiting  13.7s
+tier_50  • [   0% ] waiting  30.7s
+tier_100 • [   0% ] waiting  47.7s
+tier_150 • [   0% ] waiting  1m04.7s
+tier_200 • [   0% ] waiting  1m21.7s
+
+running (0m05.0s), 010/450 VUs, 441 complete and 0 interrupted iterations
+tier_10    [  28% ] 10 VUs   04.3s/15s
+tier_25  • [   0% ] waiting  12.7s
+tier_50  • [   0% ] waiting  29.7s
+tier_100 • [   0% ] waiting  46.7s
+tier_150 • [   0% ] waiting  1m03.7s
+tier_200 • [   0% ] waiting  1m20.7s
+
+running (0m06.0s), 010/450 VUs, 559 complete and 0 interrupted iterations
+tier_10    [  35% ] 10 VUs   05.3s/15s
+tier_25  • [   0% ] waiting  11.7s
+tier_50  • [   0% ] waiting  28.7s
+tier_100 • [   0% ] waiting  45.7s
+tier_150 • [   0% ] waiting  1m02.7s
+tier_200 • [   0% ] waiting  1m19.7s
+
+running (0m07.0s), 010/450 VUs, 677 complete and 0 interrupted iterations
+tier_10    [  42% ] 10 VUs   06.3s/15s
+tier_25  • [   0% ] waiting  10.7s
+tier_50  • [   0% ] waiting  27.7s
+tier_100 • [   0% ] waiting  44.7s
+tier_150 • [   0% ] waiting  1m01.7s
+tier_200 • [   0% ] waiting  1m18.7s
+
+running (0m08.0s), 010/450 VUs, 773 complete and 0 interrupted iterations
+tier_10    [  48% ] 10 VUs   07.3s/15s
+tier_25  • [   0% ] waiting  09.7s
+tier_50  • [   0% ] waiting  26.7s
+tier_100 • [   0% ] waiting  43.7s
+tier_150 • [   0% ] waiting  1m00.7s
+tier_200 • [   0% ] waiting  1m17.7s
+
+running (0m09.0s), 010/450 VUs, 904 complete and 0 interrupted iterations
+tier_10    [  55% ] 10 VUs   08.3s/15s
+tier_25  • [   0% ] waiting  08.7s
+tier_50  • [   0% ] waiting  25.7s
+tier_100 • [   0% ] waiting  42.7s
+tier_150 • [   0% ] waiting  0m59.7s
+tier_200 • [   0% ] waiting  1m16.7s
+
+running (0m10.0s), 010/450 VUs, 1007 complete and 0 interrupted iterations
+tier_10    [  62% ] 10 VUs   09.3s/15s
+tier_25  • [   0% ] waiting  07.7s
+tier_50  • [   0% ] waiting  24.7s
+tier_100 • [   0% ] waiting  41.7s
+tier_150 • [   0% ] waiting  0m58.7s
+tier_200 • [   0% ] waiting  1m15.7s
+
+running (0m11.0s), 010/450 VUs, 1109 complete and 0 interrupted iterations
+tier_10    [  68% ] 10 VUs   10.3s/15s
+tier_25  • [   0% ] waiting  06.7s
+tier_50  • [   0% ] waiting  23.7s
+tier_100 • [   0% ] waiting  40.7s
+tier_150 • [   0% ] waiting  0m57.7s
+tier_200 • [   0% ] waiting  1m14.7s
+
+running (0m12.0s), 010/450 VUs, 1191 complete and 0 interrupted iterations
+tier_10    [  75% ] 10 VUs   11.3s/15s
+tier_25  • [   0% ] waiting  05.7s
+tier_50  • [   0% ] waiting  22.7s
+tier_100 • [   0% ] waiting  39.7s
+tier_150 • [   0% ] waiting  0m56.7s
+tier_200 • [   0% ] waiting  1m13.7s
+
+running (0m13.0s), 010/450 VUs, 1299 complete and 0 interrupted iterations
+tier_10    [  82% ] 10 VUs   12.3s/15s
+tier_25  • [   0% ] waiting  04.7s
+tier_50  • [   0% ] waiting  21.7s
+tier_100 • [   0% ] waiting  38.7s
+tier_150 • [   0% ] waiting  0m55.7s
+tier_200 • [   0% ] waiting  1m12.7s
+
+running (0m14.0s), 010/450 VUs, 1402 complete and 0 interrupted iterations
+tier_10    [  88% ] 10 VUs   13.3s/15s
+tier_25  • [   0% ] waiting  03.7s
+tier_50  • [   0% ] waiting  20.7s
+tier_100 • [   0% ] waiting  37.7s
+tier_150 • [   0% ] waiting  0m54.7s
+tier_200 • [   0% ] waiting  1m11.7s
+
+running (0m15.0s), 010/450 VUs, 1488 complete and 0 interrupted iterations
+tier_10    [  95% ] 10 VUs   14.3s/15s
+tier_25  • [   0% ] waiting  02.7s
+tier_50  • [   0% ] waiting  19.7s
+tier_100 • [   0% ] waiting  36.7s
+tier_150 • [   0% ] waiting  0m53.7s
+tier_200 • [   0% ] waiting  1m10.7s
+
+running (0m16.0s), 000/450 VUs, 1566 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  • [   0% ] waiting  01.7s
+tier_50  • [   0% ] waiting  18.7s
+tier_100 • [   0% ] waiting  35.7s
+tier_150 • [   0% ] waiting  0m52.7s
+tier_200 • [   0% ] waiting  1m09.7s
+
+running (0m17.0s), 000/450 VUs, 1566 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  • [   0% ] waiting  00.7s
+tier_50  • [   0% ] waiting  17.7s
+tier_100 • [   0% ] waiting  34.7s
+tier_150 • [   0% ] waiting  0m51.7s
+tier_200 • [   0% ] waiting  1m08.7s
+
+running (0m18.0s), 025/450 VUs, 1597 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [   2% ] 25 VUs   00.3s/15s
+tier_50  • [   0% ] waiting  16.7s
+tier_100 • [   0% ] waiting  33.7s
+tier_150 • [   0% ] waiting  0m50.7s
+tier_200 • [   0% ] waiting  1m07.7s
+
+running (0m19.0s), 025/450 VUs, 1699 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [   8% ] 25 VUs   01.3s/15s
+tier_50  • [   0% ] waiting  15.7s
+tier_100 • [   0% ] waiting  32.7s
+tier_150 • [   0% ] waiting  0m49.7s
+tier_200 • [   0% ] waiting  1m06.7s
+
+running (0m20.0s), 025/450 VUs, 1805 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  15% ] 25 VUs   02.3s/15s
+tier_50  • [   0% ] waiting  14.7s
+tier_100 • [   0% ] waiting  31.7s
+tier_150 • [   0% ] waiting  0m48.7s
+tier_200 • [   0% ] waiting  1m05.7s
+
+running (0m21.0s), 025/450 VUs, 1940 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  22% ] 25 VUs   03.3s/15s
+tier_50  • [   0% ] waiting  13.7s
+tier_100 • [   0% ] waiting  30.7s
+tier_150 • [   0% ] waiting  0m47.7s
+tier_200 • [   0% ] waiting  1m04.7s
+
+running (0m22.0s), 025/450 VUs, 2064 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  28% ] 25 VUs   04.3s/15s
+tier_50  • [   0% ] waiting  12.7s
+tier_100 • [   0% ] waiting  29.7s
+tier_150 • [   0% ] waiting  0m46.7s
+tier_200 • [   0% ] waiting  1m03.7s
+
+running (0m23.0s), 025/450 VUs, 2175 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  35% ] 25 VUs   05.3s/15s
+tier_50  • [   0% ] waiting  11.7s
+tier_100 • [   0% ] waiting  28.7s
+tier_150 • [   0% ] waiting  0m45.7s
+tier_200 • [   0% ] waiting  1m02.7s
+
+running (0m24.0s), 025/450 VUs, 2271 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  42% ] 25 VUs   06.3s/15s
+tier_50  • [   0% ] waiting  10.7s
+tier_100 • [   0% ] waiting  27.7s
+tier_150 • [   0% ] waiting  0m44.7s
+tier_200 • [   0% ] waiting  1m01.7s
+
+running (0m25.0s), 025/450 VUs, 2382 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  48% ] 25 VUs   07.3s/15s
+tier_50  • [   0% ] waiting  09.7s
+tier_100 • [   0% ] waiting  26.7s
+tier_150 • [   0% ] waiting  0m43.7s
+tier_200 • [   0% ] waiting  1m00.7s
+
+running (0m26.0s), 025/450 VUs, 2505 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  55% ] 25 VUs   08.3s/15s
+tier_50  • [   0% ] waiting  08.7s
+tier_100 • [   0% ] waiting  25.7s
+tier_150 • [   0% ] waiting  0m42.7s
+tier_200 • [   0% ] waiting  0m59.7s
+
+running (0m27.0s), 025/450 VUs, 2623 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  62% ] 25 VUs   09.3s/15s
+tier_50  • [   0% ] waiting  07.7s
+tier_100 • [   0% ] waiting  24.7s
+tier_150 • [   0% ] waiting  0m41.7s
+tier_200 • [   0% ] waiting  0m58.7s
+
+running (0m28.0s), 025/450 VUs, 2748 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  68% ] 25 VUs   10.3s/15s
+tier_50  • [   0% ] waiting  06.7s
+tier_100 • [   0% ] waiting  23.7s
+tier_150 • [   0% ] waiting  0m40.7s
+tier_200 • [   0% ] waiting  0m57.7s
+
+running (0m29.0s), 025/450 VUs, 2837 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  75% ] 25 VUs   11.3s/15s
+tier_50  • [   0% ] waiting  05.7s
+tier_100 • [   0% ] waiting  22.7s
+tier_150 • [   0% ] waiting  0m39.7s
+tier_200 • [   0% ] waiting  0m56.7s
+
+running (0m30.0s), 025/450 VUs, 2922 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  82% ] 25 VUs   12.3s/15s
+tier_50  • [   0% ] waiting  04.7s
+tier_100 • [   0% ] waiting  21.7s
+tier_150 • [   0% ] waiting  0m38.7s
+tier_200 • [   0% ] waiting  0m55.7s
+
+running (0m31.0s), 025/450 VUs, 3011 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  88% ] 25 VUs   13.3s/15s
+tier_50  • [   0% ] waiting  03.7s
+tier_100 • [   0% ] waiting  20.7s
+tier_150 • [   0% ] waiting  0m37.7s
+tier_200 • [   0% ] waiting  0m54.7s
+
+running (0m32.0s), 025/450 VUs, 3103 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25    [  95% ] 25 VUs   14.3s/15s
+tier_50  • [   0% ] waiting  02.7s
+tier_100 • [   0% ] waiting  19.7s
+tier_150 • [   0% ] waiting  0m36.7s
+tier_200 • [   0% ] waiting  0m53.7s
+
+running (0m33.0s), 000/450 VUs, 3213 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  • [   0% ] waiting  01.7s
+tier_100 • [   0% ] waiting  18.7s
+tier_150 • [   0% ] waiting  0m35.7s
+tier_200 • [   0% ] waiting  0m52.7s
+
+running (0m34.0s), 000/450 VUs, 3213 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  • [   0% ] waiting  00.7s
+tier_100 • [   0% ] waiting  17.7s
+tier_150 • [   0% ] waiting  0m34.7s
+tier_200 • [   0% ] waiting  0m51.7s
+
+running (0m35.0s), 050/450 VUs, 3236 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [   2% ] 50 VUs   00.3s/15s
+tier_100 • [   0% ] waiting  16.7s
+tier_150 • [   0% ] waiting  0m33.7s
+tier_200 • [   0% ] waiting  0m50.7s
+
+running (0m36.0s), 050/450 VUs, 3338 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [   8% ] 50 VUs   01.3s/15s
+tier_100 • [   0% ] waiting  15.7s
+tier_150 • [   0% ] waiting  0m32.7s
+tier_200 • [   0% ] waiting  0m49.7s
+
+running (0m37.0s), 050/450 VUs, 3458 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  15% ] 50 VUs   02.3s/15s
+tier_100 • [   0% ] waiting  14.7s
+tier_150 • [   0% ] waiting  0m31.7s
+tier_200 • [   0% ] waiting  0m48.7s
+
+running (0m38.0s), 050/450 VUs, 3547 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  22% ] 50 VUs   03.3s/15s
+tier_100 • [   0% ] waiting  13.7s
+tier_150 • [   0% ] waiting  0m30.7s
+tier_200 • [   0% ] waiting  0m47.7s
+
+running (0m39.0s), 050/450 VUs, 3657 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  28% ] 50 VUs   04.3s/15s
+tier_100 • [   0% ] waiting  12.7s
+tier_150 • [   0% ] waiting  0m29.7s
+tier_200 • [   0% ] waiting  0m46.7s
+
+running (0m40.0s), 050/450 VUs, 3782 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  35% ] 50 VUs   05.3s/15s
+tier_100 • [   0% ] waiting  11.7s
+tier_150 • [   0% ] waiting  0m28.7s
+tier_200 • [   0% ] waiting  0m45.7s
+
+running (0m41.0s), 050/450 VUs, 3870 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  42% ] 50 VUs   06.3s/15s
+tier_100 • [   0% ] waiting  10.7s
+tier_150 • [   0% ] waiting  0m27.7s
+tier_200 • [   0% ] waiting  0m44.7s
+
+running (0m42.0s), 050/450 VUs, 3967 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  48% ] 50 VUs   07.3s/15s
+tier_100 • [   0% ] waiting  09.7s
+tier_150 • [   0% ] waiting  0m26.7s
+tier_200 • [   0% ] waiting  0m43.7s
+
+running (0m43.0s), 050/450 VUs, 4051 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  55% ] 50 VUs   08.3s/15s
+tier_100 • [   0% ] waiting  08.7s
+tier_150 • [   0% ] waiting  0m25.7s
+tier_200 • [   0% ] waiting  0m42.7s
+
+running (0m44.0s), 050/450 VUs, 4147 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  62% ] 50 VUs   09.3s/15s
+tier_100 • [   0% ] waiting  07.7s
+tier_150 • [   0% ] waiting  0m24.7s
+tier_200 • [   0% ] waiting  0m41.7s
+
+running (0m45.0s), 050/450 VUs, 4249 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  68% ] 50 VUs   10.3s/15s
+tier_100 • [   0% ] waiting  06.7s
+tier_150 • [   0% ] waiting  0m23.7s
+tier_200 • [   0% ] waiting  0m40.7s
+
+running (0m46.0s), 050/450 VUs, 4351 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  75% ] 50 VUs   11.3s/15s
+tier_100 • [   0% ] waiting  05.7s
+tier_150 • [   0% ] waiting  0m22.7s
+tier_200 • [   0% ] waiting  0m39.7s
+
+running (0m47.0s), 050/450 VUs, 4454 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  82% ] 50 VUs   12.3s/15s
+tier_100 • [   0% ] waiting  04.7s
+tier_150 • [   0% ] waiting  0m21.7s
+tier_200 • [   0% ] waiting  0m38.7s
+
+running (0m48.0s), 050/450 VUs, 4548 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  88% ] 50 VUs   13.3s/15s
+tier_100 • [   0% ] waiting  03.7s
+tier_150 • [   0% ] waiting  0m20.7s
+tier_200 • [   0% ] waiting  0m37.7s
+
+running (0m49.0s), 050/450 VUs, 4647 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50    [  95% ] 50 VUs   14.3s/15s
+tier_100 • [   0% ] waiting  02.7s
+tier_150 • [   0% ] waiting  0m19.7s
+tier_200 • [   0% ] waiting  0m36.7s
+
+running (0m50.0s), 023/450 VUs, 4757 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ↓ [ 100% ] 50 VUs   15s
+tier_100 • [   0% ] waiting  01.7s
+tier_150 • [   0% ] waiting  0m18.7s
+tier_200 • [   0% ] waiting  0m35.7s
+
+running (0m51.0s), 000/450 VUs, 4780 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 • [   0% ] waiting  00.7s
+tier_150 • [   0% ] waiting  0m17.7s
+tier_200 • [   0% ] waiting  0m34.7s
+
+running (0m52.0s), 100/450 VUs, 4808 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [   2% ] 100 VUs  00.3s/15s
+tier_150 • [   0% ] waiting  0m16.7s
+tier_200 • [   0% ] waiting  0m33.7s
+
+running (0m53.0s), 100/450 VUs, 4901 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [   8% ] 100 VUs  01.3s/15s
+tier_150 • [   0% ] waiting  0m15.7s
+tier_200 • [   0% ] waiting  0m32.7s
+
+running (0m54.0s), 100/450 VUs, 4997 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  15% ] 100 VUs  02.3s/15s
+tier_150 • [   0% ] waiting  0m14.7s
+tier_200 • [   0% ] waiting  0m31.7s
+
+running (0m55.0s), 100/450 VUs, 5112 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  22% ] 100 VUs  03.3s/15s
+tier_150 • [   0% ] waiting  0m13.7s
+tier_200 • [   0% ] waiting  0m30.7s
+
+running (0m56.0s), 100/450 VUs, 5203 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  28% ] 100 VUs  04.3s/15s
+tier_150 • [   0% ] waiting  0m12.7s
+tier_200 • [   0% ] waiting  0m29.7s
+
+running (0m57.0s), 100/450 VUs, 5285 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  35% ] 100 VUs  05.3s/15s
+tier_150 • [   0% ] waiting  0m11.7s
+tier_200 • [   0% ] waiting  0m28.7s
+
+running (0m58.0s), 100/450 VUs, 5370 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  42% ] 100 VUs  06.3s/15s
+tier_150 • [   0% ] waiting  0m10.7s
+tier_200 • [   0% ] waiting  0m27.7s
+
+running (0m59.0s), 100/450 VUs, 5450 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  48% ] 100 VUs  07.3s/15s
+tier_150 • [   0% ] waiting  0m09.7s
+tier_200 • [   0% ] waiting  0m26.7s
+
+running (1m00.0s), 100/450 VUs, 5560 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  55% ] 100 VUs  08.3s/15s
+tier_150 • [   0% ] waiting  0m08.7s
+tier_200 • [   0% ] waiting  0m25.7s
+
+running (1m01.0s), 100/450 VUs, 5668 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  62% ] 100 VUs  09.3s/15s
+tier_150 • [   0% ] waiting  0m07.7s
+tier_200 • [   0% ] waiting  0m24.7s
+
+running (1m02.0s), 100/450 VUs, 5767 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  68% ] 100 VUs  10.3s/15s
+tier_150 • [   0% ] waiting  0m06.7s
+tier_200 • [   0% ] waiting  0m23.7s
+
+running (1m03.0s), 100/450 VUs, 5848 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  75% ] 100 VUs  11.3s/15s
+tier_150 • [   0% ] waiting  0m05.7s
+tier_200 • [   0% ] waiting  0m22.7s
+
+running (1m04.0s), 100/450 VUs, 5930 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  82% ] 100 VUs  12.3s/15s
+tier_150 • [   0% ] waiting  0m04.7s
+tier_200 • [   0% ] waiting  0m21.7s
+
+running (1m05.0s), 100/450 VUs, 6005 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  88% ] 100 VUs  13.3s/15s
+tier_150 • [   0% ] waiting  0m03.7s
+tier_200 • [   0% ] waiting  0m20.7s
+
+running (1m06.0s), 100/450 VUs, 6110 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100   [  95% ] 100 VUs  14.3s/15s
+tier_150 • [   0% ] waiting  0m02.7s
+tier_200 • [   0% ] waiting  0m19.7s
+
+running (1m07.0s), 059/450 VUs, 6229 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ↓ [ 100% ] 100 VUs  15s
+tier_150 • [   0% ] waiting  0m01.7s
+tier_200 • [   0% ] waiting  0m18.7s
+
+running (1m08.0s), 000/450 VUs, 6288 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 • [   0% ] waiting  0m00.7s
+tier_200 • [   0% ] waiting  0m17.7s
+
+running (1m09.0s), 150/450 VUs, 6315 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [   2% ] 150 VUs  00.3s/15s
+tier_200 • [   0% ] waiting  0m16.7s
+
+running (1m10.0s), 150/450 VUs, 6414 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [   8% ] 150 VUs  01.3s/15s
+tier_200 • [   0% ] waiting  0m15.7s
+
+running (1m11.0s), 150/450 VUs, 6506 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  15% ] 150 VUs  02.3s/15s
+tier_200 • [   0% ] waiting  0m14.7s
+
+running (1m12.0s), 150/450 VUs, 6573 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  22% ] 150 VUs  03.3s/15s
+tier_200 • [   0% ] waiting  0m13.7s
+
+running (1m13.0s), 150/450 VUs, 6660 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  28% ] 150 VUs  04.3s/15s
+tier_200 • [   0% ] waiting  0m12.7s
+
+running (1m14.0s), 150/450 VUs, 6766 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  35% ] 150 VUs  05.3s/15s
+tier_200 • [   0% ] waiting  0m11.7s
+
+running (1m15.0s), 150/450 VUs, 6839 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  42% ] 150 VUs  06.3s/15s
+tier_200 • [   0% ] waiting  0m10.7s
+
+running (1m16.0s), 150/450 VUs, 6932 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  48% ] 150 VUs  07.3s/15s
+tier_200 • [   0% ] waiting  0m09.7s
+
+running (1m17.0s), 150/450 VUs, 7042 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  55% ] 150 VUs  08.3s/15s
+tier_200 • [   0% ] waiting  0m08.7s
+
+running (1m18.0s), 150/450 VUs, 7161 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  62% ] 150 VUs  09.3s/15s
+tier_200 • [   0% ] waiting  0m07.7s
+
+running (1m19.0s), 150/450 VUs, 7238 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  68% ] 150 VUs  10.3s/15s
+tier_200 • [   0% ] waiting  0m06.7s
+
+running (1m20.0s), 150/450 VUs, 7313 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  75% ] 150 VUs  11.3s/15s
+tier_200 • [   0% ] waiting  0m05.7s
+
+running (1m21.0s), 150/450 VUs, 7404 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  82% ] 150 VUs  12.3s/15s
+tier_200 • [   0% ] waiting  0m04.7s
+
+running (1m22.0s), 150/450 VUs, 7515 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  88% ] 150 VUs  13.3s/15s
+tier_200 • [   0% ] waiting  0m03.7s
+
+running (1m23.0s), 150/450 VUs, 7622 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150   [  95% ] 150 VUs  14.3s/15s
+tier_200 • [   0% ] waiting  0m02.7s
+
+running (1m24.0s), 124/450 VUs, 7710 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ↓ [ 100% ] 150 VUs  15s
+tier_200 • [   0% ] waiting  0m01.7s
+
+running (1m25.0s), 002/450 VUs, 7832 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ↓ [ 100% ] 150 VUs  15s
+tier_200 • [   0% ] waiting  0m00.7s
+
+running (1m26.0s), 200/450 VUs, 7868 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [   2% ] 200 VUs  00.3s/15s
+
+running (1m27.0s), 200/450 VUs, 7956 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [   8% ] 200 VUs  01.3s/15s
+
+running (1m28.0s), 200/450 VUs, 8080 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  15% ] 200 VUs  02.3s/15s
+
+running (1m29.0s), 200/450 VUs, 8175 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  22% ] 200 VUs  03.3s/15s
+
+running (1m30.0s), 200/450 VUs, 8261 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  28% ] 200 VUs  04.3s/15s
+
+running (1m31.0s), 200/450 VUs, 8368 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  35% ] 200 VUs  05.3s/15s
+
+running (1m32.0s), 200/450 VUs, 8439 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  42% ] 200 VUs  06.3s/15s
+
+running (1m33.0s), 200/450 VUs, 8541 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  48% ] 200 VUs  07.3s/15s
+
+running (1m34.0s), 200/450 VUs, 8635 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  55% ] 200 VUs  08.3s/15s
+
+running (1m35.0s), 200/450 VUs, 8744 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  62% ] 200 VUs  09.3s/15s
+
+running (1m36.0s), 200/450 VUs, 8827 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  68% ] 200 VUs  10.3s/15s
+
+running (1m37.0s), 200/450 VUs, 8931 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  75% ] 200 VUs  11.3s/15s
+
+running (1m38.0s), 200/450 VUs, 9048 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  82% ] 200 VUs  12.3s/15s
+
+running (1m39.0s), 200/450 VUs, 9114 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  88% ] 200 VUs  13.3s/15s
+
+running (1m40.0s), 200/450 VUs, 9192 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200   [  95% ] 200 VUs  14.3s/15s
+
+running (1m41.0s), 177/450 VUs, 9254 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200 ↓ [ 100% ] 200 VUs  15s
+
+running (1m42.0s), 033/450 VUs, 9398 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200 ↓ [ 100% ] 200 VUs  15s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 9431    92.250196/s
+    checks_succeeded...: 100.00% 9431 out of 9431
+    checks_failed......: 0.00%   0 out of 9431
+
+    ✓ status 200
+    ✓ status 201
+
+    CUSTOM
+    vu10_ms........................: min=19.69ms avg=96.1ms   med=72.35ms  p(90)=193.08ms p(95)=246.72ms p(99)=358.52ms max=428.39ms
+    vu100_ms.......................: min=19.72ms avg=1.01s    med=1.04s    p(90)=1.27s    p(95)=1.33s    p(99)=1.47s    max=1.6s    
+    vu150_ms.......................: min=37.79ms avg=1.52s    med=1.57s    p(90)=1.89s    p(95)=1.95s    p(99)=2.07s    max=2.16s   
+    vu200_ms.......................: min=9.63ms  avg=1.98s    med=2.06s    p(90)=2.37s    p(95)=2.6s     p(99)=2.95s    max=3.1s    
+    vu25_ms........................: min=13.55ms avg=229.97ms med=211.37ms p(90)=357.86ms p(95)=411.88ms p(99)=515.23ms max=622.39ms
+    vu50_ms........................: min=12.02ms avg=487.31ms med=476.59ms p(90)=653.28ms p(95)=709.82ms p(99)=842.16ms max=1.1s    
+
+    HTTP
+    http_req_duration..............: min=9.63ms  avg=885.77ms med=609.59ms p(90)=2.02s    p(95)=2.17s    p(99)=2.5s     max=3.1s    
+      { expected_response:true }...: min=9.63ms  avg=885.77ms med=609.59ms p(90)=2.02s    p(95)=2.17s    p(99)=2.5s     max=3.1s    
+    http_req_failed................: 0.00%  0 out of 9434
+    http_reqs......................: 9434   92.279541/s
+
+    EXECUTION
+    iteration_duration.............: min=9.84ms  avg=886.36ms med=610.39ms p(90)=2.02s    p(95)=2.17s    p(99)=2.5s     max=3.1s    
+    iterations.....................: 9431   92.250196/s
+    vus............................: 33     min=0         max=200
+    vus_max........................: 450    min=450       max=450
+
+    NETWORK
+    data_received..................: 543 MB 5.3 MB/s
+    data_sent......................: 2.5 MB 25 kB/s
+
+
+
+
+running (1m42.2s), 000/450 VUs, 9431 complete and 0 interrupted iterations
+tier_10  ✓ [ 100% ] 10 VUs   15s
+tier_25  ✓ [ 100% ] 25 VUs   15s
+tier_50  ✓ [ 100% ] 50 VUs   15s
+tier_100 ✓ [ 100% ] 100 VUs  15s
+tier_150 ✓ [ 100% ] 150 VUs  15s
+tier_200 ✓ [ 100% ] 200 VUs  15s

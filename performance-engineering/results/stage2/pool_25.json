@@ -1,0 +1,143 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "ok": {
+                "name": "ok",
+                "path": "::ok",
+                "id": "2385b52f13b6c5244d846734f1757fa3",
+                "passes": 3862,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "http_req_connecting": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.6600106000000038,
+            "max": 22.238018,
+            "min": 0,
+            "avg": 0.07665964683053043
+        },
+        "http_req_receiving": {
+            "min": 0.017373,
+            "avg": 0.044653553686934,
+            "med": 0.030398,
+            "p(90)": 0.08974599999999999,
+            "p(95)": 0.1193442,
+            "p(99)": 0.18895804000000027,
+            "max": 0.90712
+        },
+        "iterations": {
+            "count": 3862,
+            "rate": 239.45232814191579
+        },
+        "iteration_duration": {
+            "min": 23.183461,
+            "avg": 392.8861587265679,
+            "med": 331.6441705,
+            "p(90)": 401.1284243,
+            "p(95)": 440.33318535,
+            "p(99)": 2593.53935107,
+            "max": 2722.964218
+        },
+        "http_req_duration": {
+            "p(90)": 400.9919058,
+            "p(95)": 440.2614098,
+            "p(99)": 2592.4445602,
+            "max": 2721.711012,
+            "min": 21.502303,
+            "avg": 392.6336797505823,
+            "med": 331.569504
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "http_req_sending": {
+            "max": 1.118782,
+            "min": 0.00553,
+            "avg": 0.01414795860284607,
+            "med": 0.008355,
+            "p(90)": 0.018751399999999998,
+            "p(95)": 0.0230238,
+            "p(99)": 0.07322456000000008
+        },
+        "data_sent": {
+            "count": 973529,
+            "rate": 60360.89734947465
+        },
+        "http_req_blocked": {
+            "p(95)": 0.006191799999999999,
+            "p(99)": 0.7716039200000052,
+            "max": 22.279366,
+            "min": 0.001793,
+            "avg": 0.08156559844760633,
+            "med": 0.002565,
+            "p(90)": 0.004949
+        },
+        "checks": {
+            "passes": 3862,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 3865,
+            "value": 0
+        },
+        "http_req_waiting": {
+            "avg": 392.57487823829115,
+            "med": 331.53536,
+            "p(90)": 400.93274959999997,
+            "p(95)": 440.2223856,
+            "p(99)": 2592.27992432,
+            "max": 2720.754208,
+            "min": 21.38489
+        },
+        "data_received": {
+            "count": 38846766,
+            "rate": 2408583.2624247065
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 440.2614098,
+            "p(99)": 2592.4445602,
+            "max": 2721.711012,
+            "min": 21.502303,
+            "avg": 392.6336797505823,
+            "med": 331.569504,
+            "p(90)": 400.9919058
+        },
+        "http_reqs": {
+            "rate": 239.63833461121297,
+            "count": 3865
+        },
+        "vus": {
+            "max": 100,
+            "value": 56,
+            "min": 56
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "avg": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+        }
+    },
+    "setup_data": {
+        "tokens": [
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc5NzI1MzE5MX0.zQHIOmAx0r7167M89N3IqmhgvaOdzldI8CHQjFuSULY",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImlhdCI6MTc5NzI1MzE5Mn0.HR6O0XkFPGo_POy12yT69GCZr46yBFzumiwy-bH9_gU",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImlhdCI6MTc5NzI1MzE5Mn0.5zLwVJcNPTKVCbQZ0fxozkhmAB5PtqqOCE4iO8PSuqY"
+        ]
+    }
+}

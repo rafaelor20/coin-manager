@@ -1,0 +1,6 @@
+         strategy          |  id   | amount | paid | tx_count | total_tx 
+---------------------------+-------+--------+------+----------+----------
+ PESSIMISTIC_FOR_UPDATE    | 40076 |      0 | t    |       10 |    -1000
+ ATOMIC_CONDITIONAL_UPDATE | 40077 |      0 | t    |        1 |     -500
+(2 rows)
+

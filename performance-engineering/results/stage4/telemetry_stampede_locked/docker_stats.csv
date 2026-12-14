@@ -1,0 +1,5 @@
+timestamp,container,cpu_perc,mem_usage,mem_perc,net_io,block_io,pids
+2026-12-14T13:10:46Z,perf_gateway,0.86%,10.19MiB / 46.96GiB,0.02%,6.82kB / 3.98kB,0B / 0B,11
+2026-12-14T13:10:46Z,perf_redis,0.52%,8.648MiB / 46.96GiB,0.02%,8.49kB / 450B,0B / 0B,6
+2026-12-14T13:10:46Z,perf_node,53.44%,57.4MiB / 46.96GiB,0.12%,69.6MB / 106MB,0B / 0B,36
+2026-12-14T13:10:46Z,perf_postgres,0.00%,95.76MiB / 46.96GiB,0.20%,43MB / 406MB,0B / 379MB,19

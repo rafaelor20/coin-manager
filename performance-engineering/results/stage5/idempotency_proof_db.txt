@@ -1,0 +1,5 @@
+         test          |  id   | amount | paid | actual_tx_count | expected_tx_count | actual_total_debited | expected_total_debited 
+-----------------------+-------+--------+------+-----------------+-------------------+----------------------+------------------------
+ IDEMPOTENCY_KEY_PROOF | 40075 |    500 | t    |               1 |                 1 |                 -500 |                   -500
+(1 row)
+

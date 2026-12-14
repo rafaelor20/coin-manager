@@ -1,0 +1,1421 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/endpoint-profile.js
+        output: -
+
+     scenarios: (100.00%) 9 scenarios, 90 max VUs, 2m32s max duration (incl. graceful stop):
+              * s_health: 30 looping VUs for 10s (exec: runHealth, gracefulStop: 30s)
+              * s_historic: 30 looping VUs for 10s (exec: runHistoric, startTime: 14s, gracefulStop: 30s)
+              * s_debts: 30 looping VUs for 10s (exec: runDebts, startTime: 28s, gracefulStop: 30s)
+              * s_debts_all: 30 looping VUs for 10s (exec: runDebtsAll, startTime: 42s, gracefulStop: 30s)
+              * s_credits: 30 looping VUs for 10s (exec: runCredits, startTime: 56s, gracefulStop: 30s)
+              * s_credits_all: 30 looping VUs for 10s (exec: runCreditsAll, startTime: 1m10s, gracefulStop: 30s)
+              * s_store_tx: 30 looping VUs for 10s (exec: runStoreTx, startTime: 1m24s, gracefulStop: 30s)
+              * s_debt_pay: 30 looping VUs for 10s (exec: runDebtPay, startTime: 1m38s, gracefulStop: 30s)
+              * s_signin: 20 looping VUs for 10s (exec: runSignIn, startTime: 1m52s, gracefulStop: 30s)
+
+
+running (0m01.0s), 30/90 VUs, 509 complete and 0 interrupted iterations
+s_health        [   3% ] 30 VUs   00.3s/10s
+s_historic    • [   0% ] waiting  13.7s
+s_debts       • [   0% ] waiting  27.7s
+s_debts_all   • [   0% ] waiting  41.7s
+s_credits     • [   0% ] waiting  55.7s
+s_credits_all • [   0% ] waiting  1m09.7s
+s_store_tx    • [   0% ] waiting  1m23.7s
+s_debt_pay    • [   0% ] waiting  1m37.7s
+s_signin      • [   0% ] waiting  1m51.7s
+
+running (0m02.0s), 30/90 VUs, 2675 complete and 0 interrupted iterations
+s_health        [  13% ] 30 VUs   01.3s/10s
+s_historic    • [   0% ] waiting  12.7s
+s_debts       • [   0% ] waiting  26.7s
+s_debts_all   • [   0% ] waiting  40.7s
+s_credits     • [   0% ] waiting  54.7s
+s_credits_all • [   0% ] waiting  1m08.7s
+s_store_tx    • [   0% ] waiting  1m22.7s
+s_debt_pay    • [   0% ] waiting  1m36.7s
+s_signin      • [   0% ] waiting  1m50.7s
+
+running (0m03.0s), 30/90 VUs, 5495 complete and 0 interrupted iterations
+s_health        [  23% ] 30 VUs   02.3s/10s
+s_historic    • [   0% ] waiting  11.7s
+s_debts       • [   0% ] waiting  25.7s
+s_debts_all   • [   0% ] waiting  39.7s
+s_credits     • [   0% ] waiting  53.7s
+s_credits_all • [   0% ] waiting  1m07.7s
+s_store_tx    • [   0% ] waiting  1m21.7s
+s_debt_pay    • [   0% ] waiting  1m35.7s
+s_signin      • [   0% ] waiting  1m49.7s
+
+running (0m04.0s), 30/90 VUs, 8424 complete and 0 interrupted iterations
+s_health        [  33% ] 30 VUs   03.3s/10s
+s_historic    • [   0% ] waiting  10.7s
+s_debts       • [   0% ] waiting  24.7s
+s_debts_all   • [   0% ] waiting  38.7s
+s_credits     • [   0% ] waiting  52.7s
+s_credits_all • [   0% ] waiting  1m06.7s
+s_store_tx    • [   0% ] waiting  1m20.7s
+s_debt_pay    • [   0% ] waiting  1m34.7s
+s_signin      • [   0% ] waiting  1m48.7s
+
+running (0m05.0s), 30/90 VUs, 11310 complete and 0 interrupted iterations
+s_health        [  43% ] 30 VUs   04.3s/10s
+s_historic    • [   0% ] waiting  09.7s
+s_debts       • [   0% ] waiting  23.7s
+s_debts_all   • [   0% ] waiting  37.7s
+s_credits     • [   0% ] waiting  51.7s
+s_credits_all • [   0% ] waiting  1m05.7s
+s_store_tx    • [   0% ] waiting  1m19.7s
+s_debt_pay    • [   0% ] waiting  1m33.7s
+s_signin      • [   0% ] waiting  1m47.7s
+
+running (0m06.0s), 30/90 VUs, 14187 complete and 0 interrupted iterations
+s_health        [  53% ] 30 VUs   05.3s/10s
+s_historic    • [   0% ] waiting  08.7s
+s_debts       • [   0% ] waiting  22.7s
+s_debts_all   • [   0% ] waiting  36.7s
+s_credits     • [   0% ] waiting  50.7s
+s_credits_all • [   0% ] waiting  1m04.7s
+s_store_tx    • [   0% ] waiting  1m18.7s
+s_debt_pay    • [   0% ] waiting  1m32.7s
+s_signin      • [   0% ] waiting  1m46.7s
+
+running (0m07.0s), 30/90 VUs, 16515 complete and 0 interrupted iterations
+s_health        [  63% ] 30 VUs   06.3s/10s
+s_historic    • [   0% ] waiting  07.7s
+s_debts       • [   0% ] waiting  21.7s
+s_debts_all   • [   0% ] waiting  35.7s
+s_credits     • [   0% ] waiting  49.7s
+s_credits_all • [   0% ] waiting  1m03.7s
+s_store_tx    • [   0% ] waiting  1m17.7s
+s_debt_pay    • [   0% ] waiting  1m31.7s
+s_signin      • [   0% ] waiting  1m45.7s
+
+running (0m08.0s), 30/90 VUs, 18749 complete and 0 interrupted iterations
+s_health        [  73% ] 30 VUs   07.3s/10s
+s_historic    • [   0% ] waiting  06.7s
+s_debts       • [   0% ] waiting  20.7s
+s_debts_all   • [   0% ] waiting  34.7s
+s_credits     • [   0% ] waiting  48.7s
+s_credits_all • [   0% ] waiting  1m02.7s
+s_store_tx    • [   0% ] waiting  1m16.7s
+s_debt_pay    • [   0% ] waiting  1m30.7s
+s_signin      • [   0% ] waiting  1m44.7s
+
+running (0m09.0s), 30/90 VUs, 21001 complete and 0 interrupted iterations
+s_health        [  83% ] 30 VUs   08.3s/10s
+s_historic    • [   0% ] waiting  05.7s
+s_debts       • [   0% ] waiting  19.7s
+s_debts_all   • [   0% ] waiting  33.7s
+s_credits     • [   0% ] waiting  47.7s
+s_credits_all • [   0% ] waiting  1m01.7s
+s_store_tx    • [   0% ] waiting  1m15.7s
+s_debt_pay    • [   0% ] waiting  1m29.7s
+s_signin      • [   0% ] waiting  1m43.7s
+
+running (0m10.0s), 30/90 VUs, 23141 complete and 0 interrupted iterations
+s_health        [  93% ] 30 VUs   09.3s/10s
+s_historic    • [   0% ] waiting  04.7s
+s_debts       • [   0% ] waiting  18.7s
+s_debts_all   • [   0% ] waiting  32.7s
+s_credits     • [   0% ] waiting  46.7s
+s_credits_all • [   0% ] waiting  1m00.7s
+s_store_tx    • [   0% ] waiting  1m14.7s
+s_debt_pay    • [   0% ] waiting  1m28.7s
+s_signin      • [   0% ] waiting  1m42.7s
+
+running (0m11.0s), 00/90 VUs, 24701 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    • [   0% ] waiting  03.7s
+s_debts       • [   0% ] waiting  17.7s
+s_debts_all   • [   0% ] waiting  31.7s
+s_credits     • [   0% ] waiting  45.7s
+s_credits_all • [   0% ] waiting  0m59.7s
+s_store_tx    • [   0% ] waiting  1m13.7s
+s_debt_pay    • [   0% ] waiting  1m27.7s
+s_signin      • [   0% ] waiting  1m41.7s
+
+running (0m12.0s), 00/90 VUs, 24701 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    • [   0% ] waiting  02.7s
+s_debts       • [   0% ] waiting  16.7s
+s_debts_all   • [   0% ] waiting  30.7s
+s_credits     • [   0% ] waiting  44.7s
+s_credits_all • [   0% ] waiting  0m58.7s
+s_store_tx    • [   0% ] waiting  1m12.7s
+s_debt_pay    • [   0% ] waiting  1m26.7s
+s_signin      • [   0% ] waiting  1m40.7s
+
+running (0m13.0s), 00/90 VUs, 24701 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    • [   0% ] waiting  01.7s
+s_debts       • [   0% ] waiting  15.7s
+s_debts_all   • [   0% ] waiting  29.7s
+s_credits     • [   0% ] waiting  43.7s
+s_credits_all • [   0% ] waiting  0m57.7s
+s_store_tx    • [   0% ] waiting  1m11.7s
+s_debt_pay    • [   0% ] waiting  1m25.7s
+s_signin      • [   0% ] waiting  1m39.7s
+
+running (0m14.0s), 00/90 VUs, 24701 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    • [   0% ] waiting  00.7s
+s_debts       • [   0% ] waiting  14.7s
+s_debts_all   • [   0% ] waiting  28.7s
+s_credits     • [   0% ] waiting  42.7s
+s_credits_all • [   0% ] waiting  0m56.7s
+s_store_tx    • [   0% ] waiting  1m10.7s
+s_debt_pay    • [   0% ] waiting  1m24.7s
+s_signin      • [   0% ] waiting  1m38.7s
+
+running (0m15.0s), 30/90 VUs, 24794 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [   3% ] 30 VUs   00.3s/10s
+s_debts       • [   0% ] waiting  13.7s
+s_debts_all   • [   0% ] waiting  27.7s
+s_credits     • [   0% ] waiting  41.7s
+s_credits_all • [   0% ] waiting  0m55.7s
+s_store_tx    • [   0% ] waiting  1m09.7s
+s_debt_pay    • [   0% ] waiting  1m23.7s
+s_signin      • [   0% ] waiting  1m37.7s
+
+running (0m16.0s), 30/90 VUs, 25141 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  13% ] 30 VUs   01.3s/10s
+s_debts       • [   0% ] waiting  12.7s
+s_debts_all   • [   0% ] waiting  26.7s
+s_credits     • [   0% ] waiting  40.7s
+s_credits_all • [   0% ] waiting  0m54.7s
+s_store_tx    • [   0% ] waiting  1m08.7s
+s_debt_pay    • [   0% ] waiting  1m22.7s
+s_signin      • [   0% ] waiting  1m36.7s
+
+running (0m17.0s), 30/90 VUs, 25482 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  23% ] 30 VUs   02.3s/10s
+s_debts       • [   0% ] waiting  11.7s
+s_debts_all   • [   0% ] waiting  25.7s
+s_credits     • [   0% ] waiting  39.7s
+s_credits_all • [   0% ] waiting  0m53.7s
+s_store_tx    • [   0% ] waiting  1m07.7s
+s_debt_pay    • [   0% ] waiting  1m21.7s
+s_signin      • [   0% ] waiting  1m35.7s
+
+running (0m18.0s), 30/90 VUs, 25857 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  33% ] 30 VUs   03.3s/10s
+s_debts       • [   0% ] waiting  10.7s
+s_debts_all   • [   0% ] waiting  24.7s
+s_credits     • [   0% ] waiting  38.7s
+s_credits_all • [   0% ] waiting  0m52.7s
+s_store_tx    • [   0% ] waiting  1m06.7s
+s_debt_pay    • [   0% ] waiting  1m20.7s
+s_signin      • [   0% ] waiting  1m34.7s
+
+running (0m19.0s), 30/90 VUs, 26247 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  43% ] 30 VUs   04.3s/10s
+s_debts       • [   0% ] waiting  09.7s
+s_debts_all   • [   0% ] waiting  23.7s
+s_credits     • [   0% ] waiting  37.7s
+s_credits_all • [   0% ] waiting  0m51.7s
+s_store_tx    • [   0% ] waiting  1m05.7s
+s_debt_pay    • [   0% ] waiting  1m19.7s
+s_signin      • [   0% ] waiting  1m33.7s
+
+running (0m20.0s), 30/90 VUs, 26637 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  53% ] 30 VUs   05.3s/10s
+s_debts       • [   0% ] waiting  08.7s
+s_debts_all   • [   0% ] waiting  22.7s
+s_credits     • [   0% ] waiting  36.7s
+s_credits_all • [   0% ] waiting  0m50.7s
+s_store_tx    • [   0% ] waiting  1m04.7s
+s_debt_pay    • [   0% ] waiting  1m18.7s
+s_signin      • [   0% ] waiting  1m32.7s
+
+running (0m21.0s), 30/90 VUs, 27033 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  63% ] 30 VUs   06.3s/10s
+s_debts       • [   0% ] waiting  07.7s
+s_debts_all   • [   0% ] waiting  21.7s
+s_credits     • [   0% ] waiting  35.7s
+s_credits_all • [   0% ] waiting  0m49.7s
+s_store_tx    • [   0% ] waiting  1m03.7s
+s_debt_pay    • [   0% ] waiting  1m17.7s
+s_signin      • [   0% ] waiting  1m31.7s
+
+running (0m22.0s), 30/90 VUs, 27405 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  73% ] 30 VUs   07.3s/10s
+s_debts       • [   0% ] waiting  06.7s
+s_debts_all   • [   0% ] waiting  20.7s
+s_credits     • [   0% ] waiting  34.7s
+s_credits_all • [   0% ] waiting  0m48.7s
+s_store_tx    • [   0% ] waiting  1m02.7s
+s_debt_pay    • [   0% ] waiting  1m16.7s
+s_signin      • [   0% ] waiting  1m30.7s
+
+running (0m23.0s), 30/90 VUs, 27777 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  83% ] 30 VUs   08.3s/10s
+s_debts       • [   0% ] waiting  05.7s
+s_debts_all   • [   0% ] waiting  19.7s
+s_credits     • [   0% ] waiting  33.7s
+s_credits_all • [   0% ] waiting  0m47.7s
+s_store_tx    • [   0% ] waiting  1m01.7s
+s_debt_pay    • [   0% ] waiting  1m15.7s
+s_signin      • [   0% ] waiting  1m29.7s
+
+running (0m24.0s), 30/90 VUs, 28224 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic      [  93% ] 30 VUs   09.3s/10s
+s_debts       • [   0% ] waiting  04.7s
+s_debts_all   • [   0% ] waiting  18.7s
+s_credits     • [   0% ] waiting  32.7s
+s_credits_all • [   0% ] waiting  0m46.7s
+s_store_tx    • [   0% ] waiting  1m00.7s
+s_debt_pay    • [   0% ] waiting  1m14.7s
+s_signin      • [   0% ] waiting  1m28.7s
+
+running (0m25.0s), 00/90 VUs, 28873 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       • [   0% ] waiting  03.7s
+s_debts_all   • [   0% ] waiting  17.7s
+s_credits     • [   0% ] waiting  31.7s
+s_credits_all • [   0% ] waiting  0m45.7s
+s_store_tx    • [   0% ] waiting  0m59.7s
+s_debt_pay    • [   0% ] waiting  1m13.7s
+s_signin      • [   0% ] waiting  1m27.7s
+
+running (0m26.0s), 00/90 VUs, 28873 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       • [   0% ] waiting  02.7s
+s_debts_all   • [   0% ] waiting  16.7s
+s_credits     • [   0% ] waiting  30.7s
+s_credits_all • [   0% ] waiting  0m44.7s
+s_store_tx    • [   0% ] waiting  0m58.7s
+s_debt_pay    • [   0% ] waiting  1m12.7s
+s_signin      • [   0% ] waiting  1m26.7s
+
+running (0m27.0s), 00/90 VUs, 28873 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       • [   0% ] waiting  01.7s
+s_debts_all   • [   0% ] waiting  15.7s
+s_credits     • [   0% ] waiting  29.7s
+s_credits_all • [   0% ] waiting  0m43.7s
+s_store_tx    • [   0% ] waiting  0m57.7s
+s_debt_pay    • [   0% ] waiting  1m11.7s
+s_signin      • [   0% ] waiting  1m25.7s
+
+running (0m28.0s), 00/90 VUs, 28873 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       • [   0% ] waiting  00.7s
+s_debts_all   • [   0% ] waiting  14.7s
+s_credits     • [   0% ] waiting  28.7s
+s_credits_all • [   0% ] waiting  0m42.7s
+s_store_tx    • [   0% ] waiting  0m56.7s
+s_debt_pay    • [   0% ] waiting  1m10.7s
+s_signin      • [   0% ] waiting  1m24.7s
+
+running (0m29.0s), 30/90 VUs, 29211 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [   3% ] 30 VUs   00.3s/10s
+s_debts_all   • [   0% ] waiting  13.7s
+s_credits     • [   0% ] waiting  27.7s
+s_credits_all • [   0% ] waiting  0m41.7s
+s_store_tx    • [   0% ] waiting  0m55.7s
+s_debt_pay    • [   0% ] waiting  1m09.7s
+s_signin      • [   0% ] waiting  1m23.7s
+
+running (0m30.0s), 30/90 VUs, 30359 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  13% ] 30 VUs   01.3s/10s
+s_debts_all   • [   0% ] waiting  12.7s
+s_credits     • [   0% ] waiting  26.7s
+s_credits_all • [   0% ] waiting  0m40.7s
+s_store_tx    • [   0% ] waiting  0m54.7s
+s_debt_pay    • [   0% ] waiting  1m08.7s
+s_signin      • [   0% ] waiting  1m22.7s
+
+running (0m31.0s), 30/90 VUs, 31450 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  23% ] 30 VUs   02.3s/10s
+s_debts_all   • [   0% ] waiting  11.7s
+s_credits     • [   0% ] waiting  25.7s
+s_credits_all • [   0% ] waiting  0m39.7s
+s_store_tx    • [   0% ] waiting  0m53.7s
+s_debt_pay    • [   0% ] waiting  1m07.7s
+s_signin      • [   0% ] waiting  1m21.7s
+
+running (0m32.0s), 30/90 VUs, 32587 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  33% ] 30 VUs   03.3s/10s
+s_debts_all   • [   0% ] waiting  10.7s
+s_credits     • [   0% ] waiting  24.7s
+s_credits_all • [   0% ] waiting  0m38.7s
+s_store_tx    • [   0% ] waiting  0m52.7s
+s_debt_pay    • [   0% ] waiting  1m06.7s
+s_signin      • [   0% ] waiting  1m20.7s
+
+running (0m33.0s), 30/90 VUs, 33725 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  43% ] 30 VUs   04.3s/10s
+s_debts_all   • [   0% ] waiting  09.7s
+s_credits     • [   0% ] waiting  23.7s
+s_credits_all • [   0% ] waiting  0m37.7s
+s_store_tx    • [   0% ] waiting  0m51.7s
+s_debt_pay    • [   0% ] waiting  1m05.7s
+s_signin      • [   0% ] waiting  1m19.7s
+
+running (0m34.0s), 30/90 VUs, 34852 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  53% ] 30 VUs   05.3s/10s
+s_debts_all   • [   0% ] waiting  08.7s
+s_credits     • [   0% ] waiting  22.7s
+s_credits_all • [   0% ] waiting  0m36.7s
+s_store_tx    • [   0% ] waiting  0m50.7s
+s_debt_pay    • [   0% ] waiting  1m04.7s
+s_signin      • [   0% ] waiting  1m18.7s
+
+running (0m35.0s), 30/90 VUs, 35907 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  63% ] 30 VUs   06.3s/10s
+s_debts_all   • [   0% ] waiting  07.7s
+s_credits     • [   0% ] waiting  21.7s
+s_credits_all • [   0% ] waiting  0m35.7s
+s_store_tx    • [   0% ] waiting  0m49.7s
+s_debt_pay    • [   0% ] waiting  1m03.7s
+s_signin      • [   0% ] waiting  1m17.7s
+
+running (0m36.0s), 30/90 VUs, 37021 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  73% ] 30 VUs   07.3s/10s
+s_debts_all   • [   0% ] waiting  06.7s
+s_credits     • [   0% ] waiting  20.7s
+s_credits_all • [   0% ] waiting  0m34.7s
+s_store_tx    • [   0% ] waiting  0m48.7s
+s_debt_pay    • [   0% ] waiting  1m02.7s
+s_signin      • [   0% ] waiting  1m16.7s
+
+running (0m37.0s), 30/90 VUs, 38117 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  83% ] 30 VUs   08.3s/10s
+s_debts_all   • [   0% ] waiting  05.7s
+s_credits     • [   0% ] waiting  19.7s
+s_credits_all • [   0% ] waiting  0m33.7s
+s_store_tx    • [   0% ] waiting  0m47.7s
+s_debt_pay    • [   0% ] waiting  1m01.7s
+s_signin      • [   0% ] waiting  1m15.7s
+
+running (0m38.0s), 30/90 VUs, 39211 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts         [  93% ] 30 VUs   09.3s/10s
+s_debts_all   • [   0% ] waiting  04.7s
+s_credits     • [   0% ] waiting  18.7s
+s_credits_all • [   0% ] waiting  0m32.7s
+s_store_tx    • [   0% ] waiting  0m46.7s
+s_debt_pay    • [   0% ] waiting  1m00.7s
+s_signin      • [   0% ] waiting  1m14.7s
+
+running (0m39.0s), 00/90 VUs, 40041 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   • [   0% ] waiting  03.7s
+s_credits     • [   0% ] waiting  17.7s
+s_credits_all • [   0% ] waiting  0m31.7s
+s_store_tx    • [   0% ] waiting  0m45.7s
+s_debt_pay    • [   0% ] waiting  0m59.7s
+s_signin      • [   0% ] waiting  1m13.7s
+
+running (0m40.0s), 00/90 VUs, 40041 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   • [   0% ] waiting  02.7s
+s_credits     • [   0% ] waiting  16.7s
+s_credits_all • [   0% ] waiting  0m30.7s
+s_store_tx    • [   0% ] waiting  0m44.7s
+s_debt_pay    • [   0% ] waiting  0m58.7s
+s_signin      • [   0% ] waiting  1m12.7s
+
+running (0m41.0s), 00/90 VUs, 40041 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   • [   0% ] waiting  01.7s
+s_credits     • [   0% ] waiting  15.7s
+s_credits_all • [   0% ] waiting  0m29.7s
+s_store_tx    • [   0% ] waiting  0m43.7s
+s_debt_pay    • [   0% ] waiting  0m57.7s
+s_signin      • [   0% ] waiting  1m11.7s
+
+running (0m42.0s), 00/90 VUs, 40041 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   • [   0% ] waiting  00.7s
+s_credits     • [   0% ] waiting  14.7s
+s_credits_all • [   0% ] waiting  0m28.7s
+s_store_tx    • [   0% ] waiting  0m42.7s
+s_debt_pay    • [   0% ] waiting  0m56.7s
+s_signin      • [   0% ] waiting  1m10.7s
+
+running (0m43.0s), 30/90 VUs, 40400 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [   3% ] 30 VUs   00.3s/10s
+s_credits     • [   0% ] waiting  13.7s
+s_credits_all • [   0% ] waiting  0m27.7s
+s_store_tx    • [   0% ] waiting  0m41.7s
+s_debt_pay    • [   0% ] waiting  0m55.7s
+s_signin      • [   0% ] waiting  1m09.7s
+
+running (0m44.0s), 30/90 VUs, 41833 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  13% ] 30 VUs   01.3s/10s
+s_credits     • [   0% ] waiting  12.7s
+s_credits_all • [   0% ] waiting  0m26.7s
+s_store_tx    • [   0% ] waiting  0m40.7s
+s_debt_pay    • [   0% ] waiting  0m54.7s
+s_signin      • [   0% ] waiting  1m08.7s
+
+running (0m45.0s), 30/90 VUs, 43253 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  23% ] 30 VUs   02.3s/10s
+s_credits     • [   0% ] waiting  11.7s
+s_credits_all • [   0% ] waiting  0m25.7s
+s_store_tx    • [   0% ] waiting  0m39.7s
+s_debt_pay    • [   0% ] waiting  0m53.7s
+s_signin      • [   0% ] waiting  1m07.7s
+
+running (0m46.0s), 30/90 VUs, 44757 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  33% ] 30 VUs   03.3s/10s
+s_credits     • [   0% ] waiting  10.7s
+s_credits_all • [   0% ] waiting  0m24.7s
+s_store_tx    • [   0% ] waiting  0m38.7s
+s_debt_pay    • [   0% ] waiting  0m52.7s
+s_signin      • [   0% ] waiting  1m06.7s
+
+running (0m47.0s), 30/90 VUs, 46219 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  43% ] 30 VUs   04.3s/10s
+s_credits     • [   0% ] waiting  09.7s
+s_credits_all • [   0% ] waiting  0m23.7s
+s_store_tx    • [   0% ] waiting  0m37.7s
+s_debt_pay    • [   0% ] waiting  0m51.7s
+s_signin      • [   0% ] waiting  1m05.7s
+
+running (0m48.0s), 30/90 VUs, 47691 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  53% ] 30 VUs   05.3s/10s
+s_credits     • [   0% ] waiting  08.7s
+s_credits_all • [   0% ] waiting  0m22.7s
+s_store_tx    • [   0% ] waiting  0m36.7s
+s_debt_pay    • [   0% ] waiting  0m50.7s
+s_signin      • [   0% ] waiting  1m04.7s
+
+running (0m49.0s), 30/90 VUs, 49201 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  63% ] 30 VUs   06.3s/10s
+s_credits     • [   0% ] waiting  07.7s
+s_credits_all • [   0% ] waiting  0m21.7s
+s_store_tx    • [   0% ] waiting  0m35.7s
+s_debt_pay    • [   0% ] waiting  0m49.7s
+s_signin      • [   0% ] waiting  1m03.7s
+
+running (0m50.0s), 30/90 VUs, 50677 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  73% ] 30 VUs   07.3s/10s
+s_credits     • [   0% ] waiting  06.7s
+s_credits_all • [   0% ] waiting  0m20.7s
+s_store_tx    • [   0% ] waiting  0m34.7s
+s_debt_pay    • [   0% ] waiting  0m48.7s
+s_signin      • [   0% ] waiting  1m02.7s
+
+running (0m51.0s), 30/90 VUs, 52163 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  83% ] 30 VUs   08.3s/10s
+s_credits     • [   0% ] waiting  05.7s
+s_credits_all • [   0% ] waiting  0m19.7s
+s_store_tx    • [   0% ] waiting  0m33.7s
+s_debt_pay    • [   0% ] waiting  0m47.7s
+s_signin      • [   0% ] waiting  1m01.7s
+
+running (0m52.0s), 30/90 VUs, 53661 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all     [  93% ] 30 VUs   09.3s/10s
+s_credits     • [   0% ] waiting  04.7s
+s_credits_all • [   0% ] waiting  0m18.7s
+s_store_tx    • [   0% ] waiting  0m32.7s
+s_debt_pay    • [   0% ] waiting  0m46.7s
+s_signin      • [   0% ] waiting  1m00.7s
+
+running (0m53.0s), 00/90 VUs, 54727 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     • [   0% ] waiting  03.7s
+s_credits_all • [   0% ] waiting  0m17.7s
+s_store_tx    • [   0% ] waiting  0m31.7s
+s_debt_pay    • [   0% ] waiting  0m45.7s
+s_signin      • [   0% ] waiting  0m59.7s
+
+running (0m54.0s), 00/90 VUs, 54727 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     • [   0% ] waiting  02.7s
+s_credits_all • [   0% ] waiting  0m16.7s
+s_store_tx    • [   0% ] waiting  0m30.7s
+s_debt_pay    • [   0% ] waiting  0m44.7s
+s_signin      • [   0% ] waiting  0m58.7s
+
+running (0m55.0s), 00/90 VUs, 54727 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     • [   0% ] waiting  01.7s
+s_credits_all • [   0% ] waiting  0m15.7s
+s_store_tx    • [   0% ] waiting  0m29.7s
+s_debt_pay    • [   0% ] waiting  0m43.7s
+s_signin      • [   0% ] waiting  0m57.7s
+
+running (0m56.0s), 00/90 VUs, 54727 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     • [   0% ] waiting  00.7s
+s_credits_all • [   0% ] waiting  0m14.7s
+s_store_tx    • [   0% ] waiting  0m28.7s
+s_debt_pay    • [   0% ] waiting  0m42.7s
+s_signin      • [   0% ] waiting  0m56.7s
+
+running (0m57.0s), 30/90 VUs, 54938 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [   3% ] 30 VUs   00.3s/10s
+s_credits_all • [   0% ] waiting  0m13.7s
+s_store_tx    • [   0% ] waiting  0m27.7s
+s_debt_pay    • [   0% ] waiting  0m41.7s
+s_signin      • [   0% ] waiting  0m55.7s
+
+running (0m58.0s), 30/90 VUs, 55808 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  13% ] 30 VUs   01.3s/10s
+s_credits_all • [   0% ] waiting  0m12.7s
+s_store_tx    • [   0% ] waiting  0m26.7s
+s_debt_pay    • [   0% ] waiting  0m40.7s
+s_signin      • [   0% ] waiting  0m54.7s
+
+running (0m59.0s), 30/90 VUs, 56655 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  23% ] 30 VUs   02.3s/10s
+s_credits_all • [   0% ] waiting  0m11.7s
+s_store_tx    • [   0% ] waiting  0m25.7s
+s_debt_pay    • [   0% ] waiting  0m39.7s
+s_signin      • [   0% ] waiting  0m53.7s
+
+running (1m00.0s), 30/90 VUs, 57503 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  33% ] 30 VUs   03.3s/10s
+s_credits_all • [   0% ] waiting  0m10.7s
+s_store_tx    • [   0% ] waiting  0m24.7s
+s_debt_pay    • [   0% ] waiting  0m38.7s
+s_signin      • [   0% ] waiting  0m52.7s
+
+running (1m01.0s), 30/90 VUs, 58367 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  43% ] 30 VUs   04.3s/10s
+s_credits_all • [   0% ] waiting  0m09.7s
+s_store_tx    • [   0% ] waiting  0m23.7s
+s_debt_pay    • [   0% ] waiting  0m37.7s
+s_signin      • [   0% ] waiting  0m51.7s
+
+running (1m02.0s), 30/90 VUs, 58895 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  53% ] 30 VUs   05.3s/10s
+s_credits_all • [   0% ] waiting  0m08.7s
+s_store_tx    • [   0% ] waiting  0m22.7s
+s_debt_pay    • [   0% ] waiting  0m36.7s
+s_signin      • [   0% ] waiting  0m50.7s
+
+running (1m03.0s), 30/90 VUs, 59244 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  63% ] 30 VUs   06.3s/10s
+s_credits_all • [   0% ] waiting  0m07.7s
+s_store_tx    • [   0% ] waiting  0m21.7s
+s_debt_pay    • [   0% ] waiting  0m35.7s
+s_signin      • [   0% ] waiting  0m49.7s
+
+running (1m04.0s), 30/90 VUs, 59642 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  73% ] 30 VUs   07.3s/10s
+s_credits_all • [   0% ] waiting  0m06.7s
+s_store_tx    • [   0% ] waiting  0m20.7s
+s_debt_pay    • [   0% ] waiting  0m34.7s
+s_signin      • [   0% ] waiting  0m48.7s
+
+running (1m05.0s), 30/90 VUs, 60035 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  83% ] 30 VUs   08.3s/10s
+s_credits_all • [   0% ] waiting  0m05.7s
+s_store_tx    • [   0% ] waiting  0m19.7s
+s_debt_pay    • [   0% ] waiting  0m33.7s
+s_signin      • [   0% ] waiting  0m47.7s
+
+running (1m06.0s), 30/90 VUs, 60408 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits       [  93% ] 30 VUs   09.3s/10s
+s_credits_all • [   0% ] waiting  0m04.7s
+s_store_tx    • [   0% ] waiting  0m18.7s
+s_debt_pay    • [   0% ] waiting  0m32.7s
+s_signin      • [   0% ] waiting  0m46.7s
+
+running (1m07.0s), 00/90 VUs, 60717 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all • [   0% ] waiting  0m03.7s
+s_store_tx    • [   0% ] waiting  0m17.7s
+s_debt_pay    • [   0% ] waiting  0m31.7s
+s_signin      • [   0% ] waiting  0m45.7s
+
+running (1m08.0s), 00/90 VUs, 60717 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all • [   0% ] waiting  0m02.7s
+s_store_tx    • [   0% ] waiting  0m16.7s
+s_debt_pay    • [   0% ] waiting  0m30.7s
+s_signin      • [   0% ] waiting  0m44.7s
+
+running (1m09.0s), 00/90 VUs, 60717 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all • [   0% ] waiting  0m01.7s
+s_store_tx    • [   0% ] waiting  0m15.7s
+s_debt_pay    • [   0% ] waiting  0m29.7s
+s_signin      • [   0% ] waiting  0m43.7s
+
+running (1m10.0s), 00/90 VUs, 60717 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all • [   0% ] waiting  0m00.7s
+s_store_tx    • [   0% ] waiting  0m14.7s
+s_debt_pay    • [   0% ] waiting  0m28.7s
+s_signin      • [   0% ] waiting  0m42.7s
+
+running (1m11.0s), 30/90 VUs, 60850 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [   3% ] 30 VUs   00.3s/10s
+s_store_tx    • [   0% ] waiting  0m13.7s
+s_debt_pay    • [   0% ] waiting  0m27.7s
+s_signin      • [   0% ] waiting  0m41.7s
+
+running (1m12.0s), 30/90 VUs, 61313 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  13% ] 30 VUs   01.3s/10s
+s_store_tx    • [   0% ] waiting  0m12.7s
+s_debt_pay    • [   0% ] waiting  0m26.7s
+s_signin      • [   0% ] waiting  0m40.7s
+
+running (1m13.0s), 30/90 VUs, 61714 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  23% ] 30 VUs   02.3s/10s
+s_store_tx    • [   0% ] waiting  0m11.7s
+s_debt_pay    • [   0% ] waiting  0m25.7s
+s_signin      • [   0% ] waiting  0m39.7s
+
+running (1m14.0s), 30/90 VUs, 62126 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  33% ] 30 VUs   03.3s/10s
+s_store_tx    • [   0% ] waiting  0m10.7s
+s_debt_pay    • [   0% ] waiting  0m24.7s
+s_signin      • [   0% ] waiting  0m38.7s
+
+running (1m15.0s), 30/90 VUs, 62546 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  43% ] 30 VUs   04.3s/10s
+s_store_tx    • [   0% ] waiting  0m09.7s
+s_debt_pay    • [   0% ] waiting  0m23.7s
+s_signin      • [   0% ] waiting  0m37.7s
+
+running (1m16.0s), 30/90 VUs, 62942 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  53% ] 30 VUs   05.3s/10s
+s_store_tx    • [   0% ] waiting  0m08.7s
+s_debt_pay    • [   0% ] waiting  0m22.7s
+s_signin      • [   0% ] waiting  0m36.7s
+
+running (1m17.0s), 30/90 VUs, 63385 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  63% ] 30 VUs   06.3s/10s
+s_store_tx    • [   0% ] waiting  0m07.7s
+s_debt_pay    • [   0% ] waiting  0m21.7s
+s_signin      • [   0% ] waiting  0m35.7s
+
+running (1m18.0s), 30/90 VUs, 63776 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  73% ] 30 VUs   07.3s/10s
+s_store_tx    • [   0% ] waiting  0m06.7s
+s_debt_pay    • [   0% ] waiting  0m20.7s
+s_signin      • [   0% ] waiting  0m34.7s
+
+running (1m19.0s), 30/90 VUs, 64155 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  83% ] 30 VUs   08.3s/10s
+s_store_tx    • [   0% ] waiting  0m05.7s
+s_debt_pay    • [   0% ] waiting  0m19.7s
+s_signin      • [   0% ] waiting  0m33.7s
+
+running (1m20.0s), 30/90 VUs, 64580 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all   [  93% ] 30 VUs   09.3s/10s
+s_store_tx    • [   0% ] waiting  0m04.7s
+s_debt_pay    • [   0% ] waiting  0m18.7s
+s_signin      • [   0% ] waiting  0m32.7s
+
+running (1m21.0s), 00/90 VUs, 64886 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    • [   0% ] waiting  0m03.7s
+s_debt_pay    • [   0% ] waiting  0m17.7s
+s_signin      • [   0% ] waiting  0m31.7s
+
+running (1m22.0s), 00/90 VUs, 64886 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    • [   0% ] waiting  0m02.7s
+s_debt_pay    • [   0% ] waiting  0m16.7s
+s_signin      • [   0% ] waiting  0m30.7s
+
+running (1m23.0s), 00/90 VUs, 64886 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    • [   0% ] waiting  0m01.7s
+s_debt_pay    • [   0% ] waiting  0m15.7s
+s_signin      • [   0% ] waiting  0m29.7s
+
+running (1m24.0s), 00/90 VUs, 64886 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    • [   0% ] waiting  0m00.7s
+s_debt_pay    • [   0% ] waiting  0m14.7s
+s_signin      • [   0% ] waiting  0m28.7s
+
+running (1m25.0s), 30/90 VUs, 64924 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [   3% ] 30 VUs   00.3s/10s
+s_debt_pay    • [   0% ] waiting  0m13.7s
+s_signin      • [   0% ] waiting  0m27.7s
+
+running (1m26.0s), 30/90 VUs, 65159 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  13% ] 30 VUs   01.3s/10s
+s_debt_pay    • [   0% ] waiting  0m12.7s
+s_signin      • [   0% ] waiting  0m26.7s
+
+running (1m27.0s), 30/90 VUs, 65431 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  23% ] 30 VUs   02.3s/10s
+s_debt_pay    • [   0% ] waiting  0m11.7s
+s_signin      • [   0% ] waiting  0m25.7s
+
+running (1m28.0s), 30/90 VUs, 65726 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  33% ] 30 VUs   03.3s/10s
+s_debt_pay    • [   0% ] waiting  0m10.7s
+s_signin      • [   0% ] waiting  0m24.7s
+
+running (1m29.0s), 30/90 VUs, 66010 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  43% ] 30 VUs   04.3s/10s
+s_debt_pay    • [   0% ] waiting  0m09.7s
+s_signin      • [   0% ] waiting  0m23.7s
+
+running (1m30.0s), 30/90 VUs, 66304 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  53% ] 30 VUs   05.3s/10s
+s_debt_pay    • [   0% ] waiting  0m08.7s
+s_signin      • [   0% ] waiting  0m22.7s
+
+running (1m31.0s), 30/90 VUs, 66603 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  63% ] 30 VUs   06.3s/10s
+s_debt_pay    • [   0% ] waiting  0m07.7s
+s_signin      • [   0% ] waiting  0m21.7s
+
+running (1m32.0s), 30/90 VUs, 66888 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  73% ] 30 VUs   07.3s/10s
+s_debt_pay    • [   0% ] waiting  0m06.7s
+s_signin      • [   0% ] waiting  0m20.7s
+
+running (1m33.0s), 30/90 VUs, 67093 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  83% ] 30 VUs   08.3s/10s
+s_debt_pay    • [   0% ] waiting  0m05.7s
+s_signin      • [   0% ] waiting  0m19.7s
+
+running (1m34.0s), 30/90 VUs, 67341 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx      [  93% ] 30 VUs   09.3s/10s
+s_debt_pay    • [   0% ] waiting  0m04.7s
+s_signin      • [   0% ] waiting  0m18.7s
+
+running (1m35.0s), 00/90 VUs, 67588 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay    • [   0% ] waiting  0m03.7s
+s_signin      • [   0% ] waiting  0m17.7s
+
+running (1m36.0s), 00/90 VUs, 67588 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay    • [   0% ] waiting  0m02.7s
+s_signin      • [   0% ] waiting  0m16.7s
+
+running (1m37.0s), 00/90 VUs, 67588 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay    • [   0% ] waiting  0m01.7s
+s_signin      • [   0% ] waiting  0m15.7s
+
+running (1m38.0s), 00/90 VUs, 67588 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay    • [   0% ] waiting  0m00.7s
+s_signin      • [   0% ] waiting  0m14.7s
+
+running (1m39.0s), 30/90 VUs, 67619 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [   3% ] 30 VUs   00.3s/10s
+s_signin      • [   0% ] waiting  0m13.7s
+
+running (1m40.0s), 30/90 VUs, 67735 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  13% ] 30 VUs   01.3s/10s
+s_signin      • [   0% ] waiting  0m12.7s
+
+running (1m41.0s), 30/90 VUs, 67850 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  23% ] 30 VUs   02.3s/10s
+s_signin      • [   0% ] waiting  0m11.7s
+
+running (1m42.0s), 30/90 VUs, 67962 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  33% ] 30 VUs   03.3s/10s
+s_signin      • [   0% ] waiting  0m10.7s
+
+running (1m43.0s), 30/90 VUs, 68064 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  43% ] 30 VUs   04.3s/10s
+s_signin      • [   0% ] waiting  0m09.7s
+
+running (1m44.0s), 30/90 VUs, 68173 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  53% ] 30 VUs   05.3s/10s
+s_signin      • [   0% ] waiting  0m08.7s
+
+running (1m45.0s), 30/90 VUs, 68266 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  63% ] 30 VUs   06.3s/10s
+s_signin      • [   0% ] waiting  0m07.7s
+
+running (1m46.0s), 30/90 VUs, 68374 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  73% ] 30 VUs   07.3s/10s
+s_signin      • [   0% ] waiting  0m06.7s
+
+running (1m47.0s), 30/90 VUs, 68482 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  83% ] 30 VUs   08.3s/10s
+s_signin      • [   0% ] waiting  0m05.7s
+
+running (1m48.0s), 30/90 VUs, 68589 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay      [  93% ] 30 VUs   09.3s/10s
+s_signin      • [   0% ] waiting  0m04.7s
+
+running (1m49.0s), 00/90 VUs, 68695 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay    ✓ [ 100% ] 30 VUs   10s
+s_signin      • [   0% ] waiting  0m03.7s
+
+running (1m50.0s), 00/90 VUs, 68695 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay    ✓ [ 100% ] 30 VUs   10s
+s_signin      • [   0% ] waiting  0m02.7s
+
+running (1m51.0s), 00/90 VUs, 68695 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay    ✓ [ 100% ] 30 VUs   10s
+s_signin      • [   0% ] waiting  0m01.7s
+
+running (1m52.0s), 00/90 VUs, 68695 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs   10s
+s_historic    ✓ [ 100% ] 30 VUs   10s
+s_debts       ✓ [ 100% ] 30 VUs   10s
+s_debts_all   ✓ [ 100% ] 30 VUs   10s
+s_credits     ✓ [ 100% ] 30 VUs   10s
+s_credits_all ✓ [ 100% ] 30 VUs   10s
+s_store_tx    ✓ [ 100% ] 30 VUs   10s
+s_debt_pay    ✓ [ 100% ] 30 VUs   10s
+s_signin      • [   0% ] waiting  0m00.7s
+
+running (1m53.0s), 20/90 VUs, 68699 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [   3% ] 20 VUs  00.3s/10s
+
+running (1m54.0s), 20/90 VUs, 68717 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  13% ] 20 VUs  01.3s/10s
+
+running (1m55.0s), 20/90 VUs, 68735 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  23% ] 20 VUs  02.3s/10s
+
+running (1m56.0s), 20/90 VUs, 68755 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  33% ] 20 VUs  03.3s/10s
+
+running (1m57.0s), 20/90 VUs, 68774 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  43% ] 20 VUs  04.3s/10s
+
+running (1m58.0s), 20/90 VUs, 68791 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  53% ] 20 VUs  05.3s/10s
+
+running (1m59.0s), 20/90 VUs, 68811 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  63% ] 20 VUs  06.3s/10s
+
+running (2m00.0s), 20/90 VUs, 68831 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  73% ] 20 VUs  07.3s/10s
+
+running (2m01.0s), 20/90 VUs, 68847 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  83% ] 20 VUs  08.3s/10s
+
+running (2m02.0s), 20/90 VUs, 68867 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin        [  93% ] 20 VUs  09.3s/10s
+
+running (2m03.0s), 12/90 VUs, 68887 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin      ↓ [ 100% ] 20 VUs  10s
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    ep_credits_all_ms..............: min=8.31ms   avg=72.09ms  med=72.48ms  p(90)=81.93ms  p(95)=85.58ms  p(99)=96.15ms  max=104.68ms
+    ep_credits_ms..................: min=5.15ms   avg=50.16ms  med=41.89ms  p(90)=92.78ms  p(95)=99.2ms   p(99)=108.5ms  max=156.52ms
+    ep_debt_pay_ms.................: min=50.68ms  avg=275.17ms med=251.58ms p(90)=394.17ms p(95)=462.51ms p(99)=578.21ms max=738.05ms
+    ep_debts_all_ms................: min=5.3ms    avg=20.31ms  med=15.02ms  p(90)=42.18ms  p(95)=53.33ms  p(99)=61.89ms  max=100.33ms
+    ep_debts_ms....................: min=5.09ms   avg=26.77ms  med=24.56ms  p(90)=61.01ms  p(95)=64.95ms  p(99)=69.14ms  max=83.6ms  
+    ep_errors......................: 44.17% 30435 out of 68899
+    ep_health_ms...................: min=2.25ms   avg=12.06ms  med=10.14ms  p(90)=18.3ms   p(95)=23.49ms  p(99)=30.3ms   max=50.37ms 
+    ep_historic_ms.................: min=4.7ms    avg=71.96ms  med=78.44ms  p(90)=89.36ms  p(95)=92.26ms  p(99)=97.42ms  max=132.88ms
+    ep_signin_ms...................: min=233.41ms avg=1.02s    med=1.06s    p(90)=1.08s    p(95)=1.09s    p(99)=1.11s    max=1.12s   
+    ep_store_tx_ms.................: min=29.98ms  avg=111.5ms  med=102.94ms p(90)=117.67ms p(95)=171.02ms p(99)=290.25ms max=509.23ms
+
+    HTTP
+    http_req_duration..............: min=2.25ms   avg=37.91ms  med=15.87ms  p(90)=83.26ms  p(95)=99.86ms  p(99)=269.57ms max=1.12s   
+      { expected_response:true }...: min=2.25ms   avg=48.32ms  med=13.61ms  p(90)=95.81ms  p(95)=109.51ms p(99)=356.16ms max=1.12s   
+    http_req_failed................: 44.17% 30435 out of 68903
+    http_reqs......................: 68903  557.500965/s
+
+    EXECUTION
+    iteration_duration.............: min=2.7ms    avg=38.01ms  med=15.97ms  p(90)=83.4ms   p(95)=99.97ms  p(99)=269.77ms max=1.12s   
+    iterations.....................: 68899  557.4686/s
+    vus............................: 12     min=0              max=30
+    vus_max........................: 90     min=90             max=90
+
+    NETWORK
+    data_received..................: 55 MB  442 kB/s
+    data_sent......................: 13 MB  108 kB/s
+
+
+
+
+running (2m03.6s), 00/90 VUs, 68899 complete and 0 interrupted iterations
+s_health      ✓ [ 100% ] 30 VUs  10s
+s_historic    ✓ [ 100% ] 30 VUs  10s
+s_debts       ✓ [ 100% ] 30 VUs  10s
+s_debts_all   ✓ [ 100% ] 30 VUs  10s
+s_credits     ✓ [ 100% ] 30 VUs  10s
+s_credits_all ✓ [ 100% ] 30 VUs  10s
+s_store_tx    ✓ [ 100% ] 30 VUs  10s
+s_debt_pay    ✓ [ 100% ] 30 VUs  10s
+s_signin      ✓ [ 100% ] 20 VUs  10s

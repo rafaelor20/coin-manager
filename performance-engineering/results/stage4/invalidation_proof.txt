@@ -1,0 +1,3 @@
+before_write_count=2003 (x-cache: MISS)
+cached_read_count=2003 (x-cache: HIT)
+after_write_count=2004 (x-cache: MISS)
