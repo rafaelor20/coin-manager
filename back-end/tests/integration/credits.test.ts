@@ -80,10 +80,55 @@ describe('GET /credits', () => {
         ]),
       );
     });
+
+    it('should limit returned credits to 10 by default', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createCredit(user);
+      }
+
+      const response = await server.get('/credits').set('Authorization', `Bearer ${token}`);
+
+      expect(response.status).toBe(httpStatus.OK);
+      expect(response.body).toHaveLength(10);
+    });
+
+    it('should respect custom limit query parameter', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createCredit(user);
+      }
+
+      const smallerResponse = await server.get('/credits?limit=5').set('Authorization', `Bearer ${token}`);
+      expect(smallerResponse.status).toBe(httpStatus.OK);
+      expect(smallerResponse.body).toHaveLength(5);
+
+      const largerResponse = await server.get('/credits?limit=15').set('Authorization', `Bearer ${token}`);
+      expect(largerResponse.status).toBe(httpStatus.OK);
+      expect(largerResponse.body).toHaveLength(15);
+    });
+
+    it('should respond with status 400 when limit query parameter is invalid', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      const invalidZero = await server.get('/credits?limit=0').set('Authorization', `Bearer ${token}`);
+      expect(invalidZero.status).toBe(httpStatus.BAD_REQUEST);
+
+      const invalidNegative = await server.get('/credits?limit=-5').set('Authorization', `Bearer ${token}`);
+      expect(invalidNegative.status).toBe(httpStatus.BAD_REQUEST);
+
+      const invalidText = await server.get('/credits?limit=abc').set('Authorization', `Bearer ${token}`);
+      expect(invalidText.status).toBe(httpStatus.BAD_REQUEST);
+    });
   });
 });
 
-describe('GET /credits', () => {
+describe('GET /credits/all', () => {
   it('should respond with status 401 if no token is given', async () => {
     const response = await server.get('/credits/all');
 
@@ -141,6 +186,48 @@ describe('GET /credits', () => {
           }),
         ]),
       );
+    });
+
+    it('should limit returned credits to 10 by default', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createCredit(user);
+      }
+
+      const response = await server.get('/credits/all').set('Authorization', `Bearer ${token}`);
+
+      expect(response.status).toBe(httpStatus.OK);
+      expect(response.body).toHaveLength(10);
+    });
+
+    it('should respect custom limit query parameter', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createCredit(user);
+      }
+
+      const smallerResponse = await server.get('/credits/all?limit=5').set('Authorization', `Bearer ${token}`);
+      expect(smallerResponse.status).toBe(httpStatus.OK);
+      expect(smallerResponse.body).toHaveLength(5);
+
+      const largerResponse = await server.get('/credits/all?limit=15').set('Authorization', `Bearer ${token}`);
+      expect(largerResponse.status).toBe(httpStatus.OK);
+      expect(largerResponse.body).toHaveLength(15);
+    });
+
+    it('should respond with status 400 when limit query parameter is invalid', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      const invalidZero = await server.get('/credits/all?limit=0').set('Authorization', `Bearer ${token}`);
+      expect(invalidZero.status).toBe(httpStatus.BAD_REQUEST);
+
+      const invalidText = await server.get('/credits/all?limit=abc').set('Authorization', `Bearer ${token}`);
+      expect(invalidText.status).toBe(httpStatus.BAD_REQUEST);
     });
   });
 });

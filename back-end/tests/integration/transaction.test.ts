@@ -78,6 +78,57 @@ describe('GET /transactions/historic', () => {
         ]),
       );
     });
+
+    it('should limit returned transactions to 10 by default', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createTransaction(user);
+      }
+
+      const response = await server.get('/transactions/historic').set('Authorization', `Bearer ${token}`);
+
+      expect(response.status).toBe(httpStatus.OK);
+      expect(response.body).toHaveLength(10);
+    });
+
+    it('should respect custom limit query parameter', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createTransaction(user);
+      }
+
+      const smallerResponse = await server
+        .get('/transactions/historic?limit=5')
+        .set('Authorization', `Bearer ${token}`);
+      expect(smallerResponse.status).toBe(httpStatus.OK);
+      expect(smallerResponse.body).toHaveLength(5);
+
+      const largerResponse = await server
+        .get('/transactions/historic?limit=15')
+        .set('Authorization', `Bearer ${token}`);
+      expect(largerResponse.status).toBe(httpStatus.OK);
+      expect(largerResponse.body).toHaveLength(15);
+    });
+
+    it('should respond with status 400 when limit query parameter is invalid', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      const invalidZero = await server.get('/transactions/historic?limit=0').set('Authorization', `Bearer ${token}`);
+      expect(invalidZero.status).toBe(httpStatus.BAD_REQUEST);
+
+      const invalidNegative = await server
+        .get('/transactions/historic?limit=-5')
+        .set('Authorization', `Bearer ${token}`);
+      expect(invalidNegative.status).toBe(httpStatus.BAD_REQUEST);
+
+      const invalidText = await server.get('/transactions/historic?limit=abc').set('Authorization', `Bearer ${token}`);
+      expect(invalidText.status).toBe(httpStatus.BAD_REQUEST);
+    });
   });
 });
 

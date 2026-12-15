@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { authenticateToken, validateBody } from '@/middlewares';
+import { authenticateToken, validateBody, validateQuery } from '@/middlewares';
 import { getHistoric, storeTransaction, deleteTransaction } from '@/controllers/transaction-controller';
+import { queryLimitSchema } from '@/schemas';
 import { createTransactionSchema } from '@/schemas/transaction-schemas';
 
 const transactionRouter = Router();
@@ -14,6 +15,15 @@ const transactionRouter = Router();
  *       - Transactions
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: limit
+ *         required: false
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 10
+ *         description: Maximum number of transactions to return
  *     responses:
  *       200:
  *         description: OK
@@ -23,12 +33,14 @@ const transactionRouter = Router();
  *               type: array
  *               items:
  *                 $ref: '#/components/schemas/Transaction'
+ *       400:
+ *         description: Bad Request
  *       401:
  *         description: Unauthorized
  */
 transactionRouter
   .all('/*', authenticateToken)
-  .get('/historic', getHistoric)
+  .get('/historic', validateQuery(queryLimitSchema), getHistoric)
   /**
    * @swagger
    * /transaction/store:

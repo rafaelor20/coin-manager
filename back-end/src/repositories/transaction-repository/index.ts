@@ -1,9 +1,11 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/config';
+import { DEFAULT_QUERY_LIMIT } from '@/schemas';
 
-async function getHistoric(userId: number) {
+async function getHistoric(userId: number, limit = DEFAULT_QUERY_LIMIT) {
   return prisma.transaction.findMany({
     where: { userId: userId },
+    take: limit,
   });
 }
 

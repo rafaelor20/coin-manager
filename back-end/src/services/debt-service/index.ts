@@ -9,6 +9,7 @@ import {
 } from '@/errors';
 import debtRepository from '@/repositories/debt-repository';
 import userRepository from '@/repositories/user-repository';
+import { DEFAULT_QUERY_LIMIT } from '@/schemas';
 import transactionService from '@/services/transaction-service';
 
 async function checkUserIdByDebtId(userId: number, debtId: number) {
@@ -34,12 +35,12 @@ function checkPayDate(payDate: Date) {
   }
 }
 
-async function getDebts(userId: number) {
-  return debtRepository.getDebts(userId);
+async function getDebts(userId: number, limit = DEFAULT_QUERY_LIMIT) {
+  return debtRepository.getDebts(userId, limit);
 }
 
-async function getAllDebts(userId: number) {
-  return debtRepository.getAllDebts(userId);
+async function getAllDebts(userId: number, limit = DEFAULT_QUERY_LIMIT) {
+  return debtRepository.getAllDebts(userId, limit);
 }
 
 async function storeDebt({ userId, creditor, description, amount, payDate }: CreateDebtParams) {

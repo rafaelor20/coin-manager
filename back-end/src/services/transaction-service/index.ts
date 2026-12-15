@@ -2,6 +2,7 @@ import { Transaction } from '@prisma/client';
 import { unauthorizedError, invalidAmountError, invalidDescriptionError, invalidTransactionIdError } from '@/errors';
 import transactionRepository from '@/repositories/transaction-repository';
 import userRepository from '@/repositories/user-repository';
+import { DEFAULT_QUERY_LIMIT } from '@/schemas';
 
 async function checkUserById(id: number) {
   const user = await userRepository.findById(id);
@@ -26,8 +27,8 @@ function isValidDescription(debtor: string) {
   }
 }
 
-async function getHistoric(userId: number) {
-  return transactionRepository.getHistoric(userId);
+async function getHistoric(userId: number, limit = DEFAULT_QUERY_LIMIT) {
+  return transactionRepository.getHistoric(userId, limit);
 }
 
 async function storeTransaction({ userId, description, amount, entity }: CreateTransactionParams) {

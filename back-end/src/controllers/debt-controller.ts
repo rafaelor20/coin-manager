@@ -1,12 +1,14 @@
 import { NextFunction, Response } from 'express';
 import httpStatus from 'http-status';
 import { AuthenticatedRequest } from '@/middlewares';
+import { DEFAULT_QUERY_LIMIT } from '@/schemas';
 import debtService from '@/services/debt-service';
 
 export async function getDebts(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   try {
     const { userId } = req;
-    const debts = await debtService.getDebts(userId);
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : DEFAULT_QUERY_LIMIT;
+    const debts = await debtService.getDebts(userId, limit);
     return res.status(httpStatus.OK).send(debts);
   } catch (error) {
     next(error);
@@ -16,7 +18,8 @@ export async function getDebts(req: AuthenticatedRequest, res: Response, next: N
 export async function getAllDebts(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   try {
     const { userId } = req;
-    const debts = await debtService.getAllDebts(userId);
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : DEFAULT_QUERY_LIMIT;
+    const debts = await debtService.getAllDebts(userId, limit);
     return res.status(httpStatus.OK).send(debts);
   } catch (error) {
     next(error);

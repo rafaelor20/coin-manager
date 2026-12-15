@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { authenticateToken, validateBody } from '@/middlewares';
+import { authenticateToken, validateBody, validateQuery } from '@/middlewares';
 import { getDebts, getAllDebts, getDebtById, storeDebt, deleteDebt, debtPayment } from '@/controllers/debt-controller';
+import { queryLimitSchema } from '@/schemas';
 import { debtSchema, debtPaymentSchema } from '@/schemas/debt-schemas';
 
 const debtRouter = Router();
@@ -14,6 +15,15 @@ const debtRouter = Router();
  *       - Debts
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: limit
+ *         required: false
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 10
+ *         description: Maximum number of debts to return
  *     responses:
  *       200:
  *         description: A list of debts
@@ -23,8 +33,10 @@ const debtRouter = Router();
  *               type: array
  *               items:
  *                 $ref: '#/components/schemas/Debt'
+ *       400:
+ *         description: Bad request
  */
-debtRouter.get('/', authenticateToken, getDebts);
+debtRouter.get('/', authenticateToken, validateQuery(queryLimitSchema), getDebts);
 
 /**
  * @swagger
@@ -35,6 +47,15 @@ debtRouter.get('/', authenticateToken, getDebts);
  *       - Debts
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: limit
+ *         required: false
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 10
+ *         description: Maximum number of debts to return
  *     responses:
  *       200:
  *         description: A list of all debts
@@ -44,8 +65,10 @@ debtRouter.get('/', authenticateToken, getDebts);
  *               type: array
  *               items:
  *                 $ref: '#/components/schemas/Debt'
+ *       400:
+ *         description: Bad request
  */
-debtRouter.get('/all', authenticateToken, getAllDebts);
+debtRouter.get('/all', authenticateToken, validateQuery(queryLimitSchema), getAllDebts);
 
 /**
  * @swagger

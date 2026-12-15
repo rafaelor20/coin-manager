@@ -80,6 +80,51 @@ describe('GET /debts', () => {
         ]),
       );
     });
+
+    it('should limit returned debts to 10 by default', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createDebt(user);
+      }
+
+      const response = await server.get('/debts').set('Authorization', `Bearer ${token}`);
+
+      expect(response.status).toBe(httpStatus.OK);
+      expect(response.body).toHaveLength(10);
+    });
+
+    it('should respect custom limit query parameter', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createDebt(user);
+      }
+
+      const smallerResponse = await server.get('/debts?limit=5').set('Authorization', `Bearer ${token}`);
+      expect(smallerResponse.status).toBe(httpStatus.OK);
+      expect(smallerResponse.body).toHaveLength(5);
+
+      const largerResponse = await server.get('/debts?limit=15').set('Authorization', `Bearer ${token}`);
+      expect(largerResponse.status).toBe(httpStatus.OK);
+      expect(largerResponse.body).toHaveLength(15);
+    });
+
+    it('should respond with status 400 when limit query parameter is invalid', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      const invalidZero = await server.get('/debts?limit=0').set('Authorization', `Bearer ${token}`);
+      expect(invalidZero.status).toBe(httpStatus.BAD_REQUEST);
+
+      const invalidNegative = await server.get('/debts?limit=-5').set('Authorization', `Bearer ${token}`);
+      expect(invalidNegative.status).toBe(httpStatus.BAD_REQUEST);
+
+      const invalidText = await server.get('/debts?limit=abc').set('Authorization', `Bearer ${token}`);
+      expect(invalidText.status).toBe(httpStatus.BAD_REQUEST);
+    });
   });
 });
 
@@ -141,6 +186,48 @@ describe('GET /debts/all', () => {
           }),
         ]),
       );
+    });
+
+    it('should limit returned debts to 10 by default', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createDebt(user);
+      }
+
+      const response = await server.get('/debts/all').set('Authorization', `Bearer ${token}`);
+
+      expect(response.status).toBe(httpStatus.OK);
+      expect(response.body).toHaveLength(10);
+    });
+
+    it('should respect custom limit query parameter', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      for (let i = 0; i < 15; i++) {
+        await createDebt(user);
+      }
+
+      const smallerResponse = await server.get('/debts/all?limit=5').set('Authorization', `Bearer ${token}`);
+      expect(smallerResponse.status).toBe(httpStatus.OK);
+      expect(smallerResponse.body).toHaveLength(5);
+
+      const largerResponse = await server.get('/debts/all?limit=15').set('Authorization', `Bearer ${token}`);
+      expect(largerResponse.status).toBe(httpStatus.OK);
+      expect(largerResponse.body).toHaveLength(15);
+    });
+
+    it('should respond with status 400 when limit query parameter is invalid', async () => {
+      const user = await createUser();
+      const token = await generateValidToken(user);
+
+      const invalidZero = await server.get('/debts/all?limit=0').set('Authorization', `Bearer ${token}`);
+      expect(invalidZero.status).toBe(httpStatus.BAD_REQUEST);
+
+      const invalidText = await server.get('/debts/all?limit=abc').set('Authorization', `Bearer ${token}`);
+      expect(invalidText.status).toBe(httpStatus.BAD_REQUEST);
     });
   });
 });

@@ -1,15 +1,18 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/config';
+import { DEFAULT_QUERY_LIMIT } from '@/schemas';
 
-async function getDebts(userId: number) {
+async function getDebts(userId: number, limit = DEFAULT_QUERY_LIMIT) {
   return prisma.debt.findMany({
     where: { userId: userId, paid: false },
+    take: limit,
   });
 }
 
-async function getAllDebts(userId: number) {
+async function getAllDebts(userId: number, limit = DEFAULT_QUERY_LIMIT) {
   return prisma.debt.findMany({
     where: { userId: userId },
+    take: limit,
   });
 }
 

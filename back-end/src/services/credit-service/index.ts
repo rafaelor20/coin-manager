@@ -2,6 +2,7 @@ import { Credit } from '@prisma/client';
 import { unauthorizedError, invalidCreditIdError, notFoundError } from '@/errors';
 import creditRepository from '@/repositories/credit-repository';
 import userRepository from '@/repositories/user-repository';
+import { DEFAULT_QUERY_LIMIT } from '@/schemas';
 import transactionService from '@/services/transaction-service';
 
 function checkCreditIdIsNumber(value: any) {
@@ -27,12 +28,12 @@ async function checkUserById(id: number) {
   }
 }
 
-async function getCredits(userId: number) {
-  return creditRepository.getCredits(userId);
+async function getCredits(userId: number, limit = DEFAULT_QUERY_LIMIT) {
+  return creditRepository.getCredits(userId, limit);
 }
 
-async function getAllCredits(userId: number) {
-  return creditRepository.getAllCredits(userId);
+async function getAllCredits(userId: number, limit = DEFAULT_QUERY_LIMIT) {
+  return creditRepository.getAllCredits(userId, limit);
 }
 
 async function storeCredit({ userId, description, debtor, amount, payDate }: CreateCreditParams) {

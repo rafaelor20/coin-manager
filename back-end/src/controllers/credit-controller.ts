@@ -1,12 +1,14 @@
 import { NextFunction, Response } from 'express';
 import httpStatus from 'http-status';
 import { AuthenticatedRequest } from '@/middlewares';
+import { DEFAULT_QUERY_LIMIT } from '@/schemas';
 import creditService from '@/services/credit-service';
 
 export async function getCredits(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   try {
     const { userId } = req;
-    const credits = await creditService.getCredits(userId);
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : DEFAULT_QUERY_LIMIT;
+    const credits = await creditService.getCredits(userId, limit);
     return res.status(httpStatus.OK).send(credits);
   } catch (error) {
     if (error.message === 'UnauthorizedError') {
@@ -19,7 +21,8 @@ export async function getCredits(req: AuthenticatedRequest, res: Response, next:
 export async function getAllCredits(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   try {
     const { userId } = req;
-    const credits = await creditService.getAllCredits(userId);
+    const limit = req.query.limit !== undefined ? Number(req.query.limit) : DEFAULT_QUERY_LIMIT;
+    const credits = await creditService.getAllCredits(userId, limit);
     return res.status(httpStatus.OK).send(credits);
   } catch (error) {
     if (error.message === 'UnauthorizedError') {

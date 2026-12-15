@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { authenticateToken, validateBody } from '@/middlewares';
+import { authenticateToken, validateBody, validateQuery } from '@/middlewares';
 import {
   getCredits,
   getAllCredits,
@@ -8,6 +8,7 @@ import {
   removeCredit,
   creditPayment,
 } from '@/controllers/credit-controller';
+import { queryLimitSchema } from '@/schemas';
 import { creditSchema, creditPaymentSchema } from '@/schemas/credit-schemas';
 
 const creditRouter = Router();
@@ -27,6 +28,15 @@ const creditRouter = Router();
  *     tags: [Credits]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: limit
+ *         required: false
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 10
+ *         description: Maximum number of credits to return
  *     responses:
  *       200:
  *         description: A list of credits.
@@ -36,10 +46,12 @@ const creditRouter = Router();
  *               type: array
  *               items:
  *                 $ref: '#/components/schemas/Credit'
+ *       400:
+ *         description: Bad request
  *       401:
  *         description: Unauthorized
  */
-creditRouter.get('/', authenticateToken, getCredits);
+creditRouter.get('/', authenticateToken, validateQuery(queryLimitSchema), getCredits);
 
 /**
  * @swagger
@@ -49,6 +61,15 @@ creditRouter.get('/', authenticateToken, getCredits);
  *     tags: [Credits]
  *     security:
  *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: limit
+ *         required: false
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 10
+ *         description: Maximum number of credits to return
  *     responses:
  *       200:
  *         description: A list of all credits.
@@ -58,10 +79,12 @@ creditRouter.get('/', authenticateToken, getCredits);
  *               type: array
  *               items:
  *                 $ref: '#/components/schemas/Credit'
+ *       400:
+ *         description: Bad request
  *       401:
  *         description: Unauthorized
  */
-creditRouter.get('/all', authenticateToken, getAllCredits);
+creditRouter.get('/all', authenticateToken, validateQuery(queryLimitSchema), getAllCredits);
 
 /**
  * @swagger
