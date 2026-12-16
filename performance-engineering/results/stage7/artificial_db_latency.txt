@@ -1,0 +1,92 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/resilience-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 45s max duration (incl. graceful stop):
+              * default: 30 looping VUs for 15s (gracefulStop: 30s)
+
+
+running (01.0s), 30/30 VUs, 0 complete and 0 interrupted iterations
+default   [   7% ] 30 VUs  01.0s/15s
+
+running (02.0s), 30/30 VUs, 0 complete and 0 interrupted iterations
+default   [  13% ] 30 VUs  02.0s/15s
+
+running (03.0s), 30/30 VUs, 0 complete and 0 interrupted iterations
+default   [  20% ] 30 VUs  03.0s/15s
+
+running (04.0s), 30/30 VUs, 0 complete and 0 interrupted iterations
+default   [  27% ] 30 VUs  04.0s/15s
+
+running (05.0s), 30/30 VUs, 27 complete and 0 interrupted iterations
+default   [  33% ] 30 VUs  05.0s/15s
+
+running (06.0s), 30/30 VUs, 49 complete and 0 interrupted iterations
+default   [  40% ] 30 VUs  06.0s/15s
+
+running (07.0s), 30/30 VUs, 74 complete and 0 interrupted iterations
+default   [  47% ] 30 VUs  07.0s/15s
+
+running (08.0s), 30/30 VUs, 100 complete and 0 interrupted iterations
+default   [  53% ] 30 VUs  08.0s/15s
+
+running (09.0s), 30/30 VUs, 126 complete and 0 interrupted iterations
+default   [  60% ] 30 VUs  09.0s/15s
+
+running (10.0s), 30/30 VUs, 152 complete and 0 interrupted iterations
+default   [  67% ] 30 VUs  10.0s/15s
+
+running (11.0s), 30/30 VUs, 178 complete and 0 interrupted iterations
+default   [  73% ] 30 VUs  11.0s/15s
+
+running (12.0s), 30/30 VUs, 204 complete and 0 interrupted iterations
+default   [  80% ] 30 VUs  12.0s/15s
+
+running (13.0s), 30/30 VUs, 230 complete and 0 interrupted iterations
+default   [  87% ] 30 VUs  13.0s/15s
+
+running (14.0s), 30/30 VUs, 255 complete and 0 interrupted iterations
+default   [  93% ] 30 VUs  14.0s/15s
+
+running (15.0s), 30/30 VUs, 276 complete and 0 interrupted iterations
+default   [ 100% ] 30 VUs  15.0s/15s
+
+running (16.0s), 02/30 VUs, 310 complete and 0 interrupted iterations
+default ↓ [ 100% ] 30 VUs  15s
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    res_2xx........................: 312    19.49492/s
+    res_ok_latency_ms..............: min=725.87ms avg=1.45s med=1.19s p(90)=1.22s p(95)=4.71s p(99)=4.86s max=5.1s 
+
+    HTTP
+    http_req_duration..............: min=725.87ms avg=1.45s med=1.19s p(90)=1.22s p(95)=4.71s p(99)=4.86s max=5.1s 
+      { expected_response:true }...: min=725.87ms avg=1.45s med=1.19s p(90)=1.22s p(95)=4.71s p(99)=4.86s max=5.1s 
+    http_req_failed................: 0.00%  0 out of 312
+    http_reqs......................: 312    19.49492/s
+
+    EXECUTION
+    iteration_duration.............: min=776.47ms avg=1.5s  med=1.24s p(90)=1.27s p(95)=4.76s p(99)=4.92s max=5.15s
+    iterations.....................: 312    19.49492/s
+    vus............................: 2      min=2        max=30
+    vus_max........................: 30     min=30       max=30
+
+    NETWORK
+    data_received..................: 1.1 MB 69 kB/s
+    data_sent......................: 71 kB  4.4 kB/s
+
+
+
+
+running (16.0s), 00/30 VUs, 312 complete and 0 interrupted iterations
+default ✓ [ 100% ] 30 VUs  15s

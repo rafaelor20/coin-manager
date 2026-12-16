@@ -1,0 +1,267 @@
+{
+    "metrics": {
+        "http_req_blocked": {
+            "p(90)": 0.009076,
+            "p(95)": 0.00962705,
+            "p(99)": 0.3045989499999976,
+            "max": 0.728275,
+            "min": 0.002595,
+            "avg": 0.018330483333333328,
+            "med": 0.006222
+        },
+        "http_reqs": {
+            "count": 60,
+            "rate": 36.4567672082107
+        },
+        "iterations": {
+            "count": 5,
+            "rate": 3.038063934017558
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "group_duration": {
+            "min": 0.78893,
+            "avg": 82.25310995,
+            "med": 52.549581,
+            "p(90)": 232.0096394,
+            "p(95)": 234.73540985,
+            "p(99)": 235.12460357,
+            "max": 235.221902
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0.705392,
+            "avg": 27.189154133333336,
+            "med": 9.421230000000001,
+            "p(90)": 16.807535500000004,
+            "p(95)": 228.80157624999998,
+            "p(99)": 234.63148765,
+            "max": 234.988889
+        },
+        "http_req_sending": {
+            "max": 0.245277,
+            "min": 0.011702,
+            "avg": 0.02783220000000001,
+            "med": 0.023343999999999997,
+            "p(90)": 0.0335393,
+            "p(95)": 0.04199704999999998,
+            "p(99)": 0.16269056999999953
+        },
+        "http_req_waiting": {
+            "max": 234.866617,
+            "min": 0.660847,
+            "avg": 27.049120716666675,
+            "med": 9.298497,
+            "p(90)": 16.722015600000002,
+            "p(95)": 228.60926005,
+            "p(99)": 234.49394055
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "data_sent": {
+            "count": 15120,
+            "rate": 9187.105336469096
+        },
+        "data_received": {
+            "count": 105330,
+            "rate": 63999.85483401388
+        },
+        "iteration_duration": {
+            "p(90)": 346.1311824,
+            "p(95)": 351.3626412,
+            "p(99)": 355.54780824,
+            "max": 356.5941,
+            "min": 302.080652,
+            "avg": 329.11665400000004,
+            "med": 329.235512
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 60,
+            "thresholds": {
+                "rate==0": false
+            },
+            "value": 0
+        },
+        "http_req_duration": {
+            "med": 9.421230000000001,
+            "p(90)": 16.807535500000004,
+            "p(95)": 228.80157624999998,
+            "p(99)": 234.63148765,
+            "max": 234.988889,
+            "min": 0.705392,
+            "avg": 27.189154133333336
+        },
+        "http_req_connecting": {
+            "avg": 0.0033341833333333333,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.08202090999999932,
+            "max": 0.200051,
+            "min": 0
+        },
+        "http_req_receiving": {
+            "min": 0.030769,
+            "avg": 0.11220121666666667,
+            "med": 0.090878,
+            "p(90)": 0.1279229,
+            "p(95)": 0.16712184999999977,
+            "p(99)": 0.521192739999998,
+            "max": 0.863873
+        },
+        "checks": {
+            "passes": 65,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "avg": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "health": {
+                "name": "health",
+                "path": "::health",
+                "id": "612cc1c9a7c3d7996d1eb6414fb9c69d",
+                "groups": {},
+                "checks": {
+                    "health 200": {
+                        "name": "health 200",
+                        "path": "::health::health 200",
+                        "id": "1923beb3f69502def2b065e42e13b3e0",
+                        "passes": 5,
+                        "fails": 0
+                    }
+                }
+            },
+            "sign-in": {
+                "name": "sign-in",
+                "path": "::sign-in",
+                "id": "69a67c573424ead90696e9438306dbcc",
+                "groups": {},
+                "checks": {
+                    "sign-in 200": {
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "sign-in 200",
+                        "path": "::sign-in::sign-in 200",
+                        "id": "558f839c5e14e8194dec0380d7288bfc"
+                    },
+                    "has token": {
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "has token",
+                        "path": "::sign-in::has token",
+                        "id": "6d23ab8d4c07fb58fb6dca3e756150f5"
+                    }
+                }
+            },
+            "reads": {
+                "name": "reads",
+                "path": "::reads",
+                "id": "bce4b650106b0115aa74804fbadd3d35",
+                "groups": {},
+                "checks": {
+                    "historic 200": {
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "historic 200",
+                        "path": "::reads::historic 200",
+                        "id": "4217b21e1dd87e999c8b66d6768ddef8"
+                    },
+                    "debts 200": {
+                        "name": "debts 200",
+                        "path": "::reads::debts 200",
+                        "id": "7f025dccd112524c8918631d6c69e73b",
+                        "passes": 5,
+                        "fails": 0
+                    },
+                    "debts/all 200": {
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "debts/all 200",
+                        "path": "::reads::debts/all 200",
+                        "id": "588673e0675db06b89439abfe29d56a9"
+                    },
+                    "credits 200": {
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "credits 200",
+                        "path": "::reads::credits 200",
+                        "id": "5e9728f9e28e6841bf129be30a93faed"
+                    },
+                    "credits/all 200": {
+                        "path": "::reads::credits/all 200",
+                        "id": "00fd44e1493f7e31c018592fc6efaa87",
+                        "passes": 5,
+                        "fails": 0,
+                        "name": "credits/all 200"
+                    }
+                }
+            },
+            "writes": {
+                "checks": {
+                    "store tx 201": {
+                        "fails": 0,
+                        "name": "store tx 201",
+                        "path": "::writes::store tx 201",
+                        "id": "20491ca753c5140fa534e8674e98f988",
+                        "passes": 5
+                    },
+                    "delete tx 200": {
+                        "name": "delete tx 200",
+                        "path": "::writes::delete tx 200",
+                        "id": "5492d18fae8b0a0e9853ed0d29394f1b",
+                        "passes": 5,
+                        "fails": 0
+                    },
+                    "store credit 201": {
+                        "name": "store credit 201",
+                        "path": "::writes::store credit 201",
+                        "id": "1e31a85e15a0d499de25f62e4ffa5f55",
+                        "passes": 5,
+                        "fails": 0
+                    },
+                    "get credit 200": {
+                        "name": "get credit 200",
+                        "path": "::writes::get credit 200",
+                        "id": "d5d250514ce0af1c98c88c1900cf0fa1",
+                        "passes": 5,
+                        "fails": 0
+                    },
+                    "delete credit 200": {
+                        "name": "delete credit 200",
+                        "path": "::writes::delete credit 200",
+                        "id": "98fa02285655fea9d72fe7e426acebe6",
+                        "passes": 5,
+                        "fails": 0
+                    }
+                },
+                "name": "writes",
+                "path": "::writes",
+                "id": "476b709611cdc9e0403256690b60b471",
+                "groups": {}
+            }
+        },
+        "checks": {}
+    }
+}

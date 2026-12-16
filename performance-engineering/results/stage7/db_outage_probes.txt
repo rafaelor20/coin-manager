@@ -1,0 +1,2 @@
+During DB pause -> GET /health: 200 0.002314s | GET /credits: 401 5.057502s
+DB recovery time after unpause: 62 ms

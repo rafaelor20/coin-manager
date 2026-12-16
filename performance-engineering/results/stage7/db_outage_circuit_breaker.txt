@@ -1,0 +1,119 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/resilience-test.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 54s max duration (incl. graceful stop):
+              * default: 10 looping VUs for 24s (gracefulStop: 30s)
+
+
+running (01.0s), 10/10 VUs, 152 complete and 0 interrupted iterations
+default   [   4% ] 10 VUs  01.0s/24s
+
+running (02.0s), 10/10 VUs, 325 complete and 0 interrupted iterations
+default   [   8% ] 10 VUs  02.0s/24s
+
+running (03.0s), 10/10 VUs, 491 complete and 0 interrupted iterations
+default   [  12% ] 10 VUs  03.0s/24s
+
+running (04.0s), 10/10 VUs, 649 complete and 0 interrupted iterations
+default   [  17% ] 10 VUs  04.0s/24s
+
+running (05.0s), 10/10 VUs, 686 complete and 0 interrupted iterations
+default   [  21% ] 10 VUs  05.0s/24s
+
+running (06.0s), 10/10 VUs, 686 complete and 0 interrupted iterations
+default   [  25% ] 10 VUs  06.0s/24s
+
+running (07.0s), 10/10 VUs, 686 complete and 0 interrupted iterations
+default   [  29% ] 10 VUs  07.0s/24s
+
+running (08.0s), 10/10 VUs, 828 complete and 0 interrupted iterations
+default   [  33% ] 10 VUs  08.0s/24s
+
+running (09.0s), 10/10 VUs, 1020 complete and 0 interrupted iterations
+default   [  37% ] 10 VUs  09.0s/24s
+
+running (10.0s), 10/10 VUs, 1216 complete and 0 interrupted iterations
+default   [  42% ] 10 VUs  10.0s/24s
+
+running (11.0s), 10/10 VUs, 1410 complete and 0 interrupted iterations
+default   [  46% ] 10 VUs  11.0s/24s
+
+running (12.0s), 10/10 VUs, 1471 complete and 0 interrupted iterations
+default   [  50% ] 10 VUs  12.0s/24s
+
+running (13.0s), 10/10 VUs, 1597 complete and 0 interrupted iterations
+default   [  54% ] 10 VUs  13.0s/24s
+
+running (14.0s), 10/10 VUs, 1760 complete and 0 interrupted iterations
+default   [  58% ] 10 VUs  14.0s/24s
+
+running (15.0s), 10/10 VUs, 1919 complete and 0 interrupted iterations
+default   [  62% ] 10 VUs  15.0s/24s
+
+running (16.0s), 10/10 VUs, 2083 complete and 0 interrupted iterations
+default   [  67% ] 10 VUs  16.0s/24s
+
+running (17.0s), 10/10 VUs, 2250 complete and 0 interrupted iterations
+default   [  71% ] 10 VUs  17.0s/24s
+
+running (18.0s), 10/10 VUs, 2411 complete and 0 interrupted iterations
+default   [  75% ] 10 VUs  18.0s/24s
+
+running (19.0s), 10/10 VUs, 2568 complete and 0 interrupted iterations
+default   [  79% ] 10 VUs  19.0s/24s
+
+running (20.0s), 10/10 VUs, 2725 complete and 0 interrupted iterations
+default   [  83% ] 10 VUs  20.0s/24s
+
+running (21.0s), 10/10 VUs, 2889 complete and 0 interrupted iterations
+default   [  87% ] 10 VUs  21.0s/24s
+
+running (22.0s), 10/10 VUs, 3038 complete and 0 interrupted iterations
+default   [  92% ] 10 VUs  22.0s/24s
+
+running (23.0s), 10/10 VUs, 3188 complete and 0 interrupted iterations
+default   [  96% ] 10 VUs  23.0s/24s
+
+running (24.0s), 10/10 VUs, 3342 complete and 0 interrupted iterations
+default   [ 100% ] 10 VUs  24.0s/24s
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    res_2xx........................: 2567   106.774243/s
+    res_5xx........................: 785    32.652038/s
+    res_circuit_open...............: 781    32.485658/s
+    res_err_latency_ms.............: min=195.11µs avg=39.82ms med=721.47µs p(90)=1.27ms  p(95)=1.44ms  p(99)=3.05s   max=3.07s   
+    res_ok_latency_ms..............: min=3.22ms   avg=15.26ms med=9.56ms   p(90)=21.11ms p(95)=24.96ms p(99)=33.67ms max=961.63ms
+
+    HTTP
+    http_req_duration..............: min=195.11µs avg=21.01ms med=8.15ms   p(90)=19.51ms p(95)=23.86ms p(99)=34.5ms  max=3.07s   
+      { expected_response:true }...: min=3.22ms   avg=15.26ms med=9.56ms   p(90)=21.11ms p(95)=24.96ms p(99)=33.67ms max=961.63ms
+    http_req_failed................: 23.41% 785 out of 3352
+    http_reqs......................: 3352   139.42628/s
+
+    EXECUTION
+    iteration_duration.............: min=50.3ms   avg=71.63ms med=58.7ms   p(90)=70.17ms p(95)=74.65ms p(99)=85.28ms max=3.12s   
+    iterations.....................: 3352   139.42628/s
+    vus............................: 10     min=10          max=10
+    vus_max........................: 10     min=10          max=10
+
+    NETWORK
+    data_received..................: 9.4 MB 392 kB/s
+    data_sent......................: 727 kB 30 kB/s
+
+
+
+
+running (24.0s), 00/10 VUs, 3352 complete and 0 interrupted iterations
+default ✓ [ 100% ] 10 VUs  24s

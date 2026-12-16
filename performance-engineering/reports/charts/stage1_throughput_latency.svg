@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" style="font-family:Inter,system-ui,-apple-system,sans-serif;background:#0f172a;border-radius:10px">
+  <rect width="880" height="420" fill="#0f172a" rx="10"/>
+  <text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Etapa 1 — Throughput (RPS) vs Latencia por VUs (Baseline Limpo)</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">Ponto de inflexao em 10 VUs: throughput satura em ~438-464 RPS enquanto latencia cresce linearmente (Lei de Little)</text>
+  <rect x="75" y="80" width="725" height="275" fill="#1e293b" rx="6"/>
+  <line x1="75" y1="355.0" x2="800" y2="355.0" stroke="#334155" stroke-dasharray="4,4"/>
+  <text x="65" y="359.0" fill="#94a3b8" font-size="11" text-anchor="end">0 ms</text>
+  <text x="810" y="359.0" fill="#38bdf8" font-size="11" text-anchor="start">0 RPS</text>
+  <line x1="75" y1="300.0" x2="800" y2="300.0" stroke="#334155" stroke-dasharray="4,4"/>
+  <text x="65" y="304.0" fill="#94a3b8" font-size="11" text-anchor="end">110 ms</text>
+  <text x="810" y="304.0" fill="#38bdf8" font-size="11" text-anchor="start">110 RPS</text>
+  <line x1="75" y1="245.0" x2="800" y2="245.0" stroke="#334155" stroke-dasharray="4,4"/>
+  <text x="65" y="249.0" fill="#94a3b8" font-size="11" text-anchor="end">220 ms</text>
+  <text x="810" y="249.0" fill="#38bdf8" font-size="11" text-anchor="start">220 RPS</text>
+  <line x1="75" y1="190.0" x2="800" y2="190.0" stroke="#334155" stroke-dasharray="4,4"/>
+  <text x="65" y="194.0" fill="#94a3b8" font-size="11" text-anchor="end">330 ms</text>
+  <text x="810" y="194.0" fill="#38bdf8" font-size="11" text-anchor="start">330 RPS</text>
+  <line x1="75" y1="135.0" x2="800" y2="135.0" stroke="#334155" stroke-dasharray="4,4"/>
+  <text x="65" y="139.0" fill="#94a3b8" font-size="11" text-anchor="end">440 ms</text>
+  <text x="810" y="139.0" fill="#38bdf8" font-size="11" text-anchor="start">440 RPS</text>
+  <line x1="75" y1="80.0" x2="800" y2="80.0" stroke="#334155" stroke-dasharray="4,4"/>
+  <text x="65" y="84.0" fill="#94a3b8" font-size="11" text-anchor="end">550 ms</text>
+  <text x="810" y="84.0" fill="#38bdf8" font-size="11" text-anchor="start">550 RPS</text>
+  <line x1="225.8" y1="80" x2="225.8" y2="355" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="231.8" y="98" fill="#fbbf24" font-size="11" font-weight="600">Inflexao: 10 VUs (~438 RPS)</text>
+  <rect x="104.0" y="148.8" width="32" height="206.2" fill="#38bdf8" opacity="0.28" rx="3"/>
+  <text x="120.0" y="142.8" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle">412</text>
+  <text x="120.0" y="375" fill="#f8fafc" font-size="11" text-anchor="middle">5 VUs</text>
+  <rect x="209.8" y="136.2" width="32" height="218.8" fill="#38bdf8" opacity="0.28" rx="3"/>
+  <text x="225.8" y="130.2" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle">438</text>
+  <text x="225.8" y="375" fill="#f8fafc" font-size="11" text-anchor="middle">10 VUs</text>
+  <rect x="315.7" y="143.8" width="32" height="211.2" fill="#38bdf8" opacity="0.28" rx="3"/>
+  <text x="331.7" y="137.8" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle">422</text>
+  <text x="331.7" y="375" fill="#f8fafc" font-size="11" text-anchor="middle">25 VUs</text>
+  <rect x="421.5" y="145.2" width="32" height="209.8" fill="#38bdf8" opacity="0.28" rx="3"/>
+  <text x="437.5" y="139.2" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle">420</text>
+  <text x="437.5" y="375" fill="#f8fafc" font-size="11" text-anchor="middle">50 VUs</text>
+  <rect x="527.3" y="149.3" width="32" height="205.7" fill="#38bdf8" opacity="0.28" rx="3"/>
+  <text x="543.3" y="143.3" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle">411</text>
+  <text x="543.3" y="375" fill="#f8fafc" font-size="11" text-anchor="middle">100 VUs</text>
+  <rect x="633.2" y="133.7" width="32" height="221.3" fill="#38bdf8" opacity="0.28" rx="3"/>
+  <text x="649.2" y="127.7" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle">443</text>
+  <text x="649.2" y="375" fill="#f8fafc" font-size="11" text-anchor="middle">150 VUs</text>
+  <rect x="739.0" y="122.9" width="32" height="232.1" fill="#38bdf8" opacity="0.28" rx="3"/>
+  <text x="755.0" y="116.9" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle">464</text>
+  <text x="755.0" y="375" fill="#f8fafc" font-size="11" text-anchor="middle">200 VUs</text>
+  <polyline fill="none" stroke="#4ade80" stroke-width="2.6" points="120.0,349.2 225.8,344.1 331.7,325.3 437.5,294.8 543.3,232.4 649.2,182.3 755.0,130.7"/>
+  <circle cx="120.0" cy="349.2" r="4" fill="#4ade80"/>
+  <circle cx="225.8" cy="344.1" r="4" fill="#4ade80"/>
+  <circle cx="331.7" cy="325.3" r="4" fill="#4ade80"/>
+  <circle cx="437.5" cy="294.8" r="4" fill="#4ade80"/>
+  <circle cx="543.3" cy="232.4" r="4" fill="#4ade80"/>
+  <circle cx="649.2" cy="182.3" r="4" fill="#4ade80"/>
+  <circle cx="755.0" cy="130.7" r="4" fill="#4ade80"/>
+  <polyline fill="none" stroke="#fbbf24" stroke-width="2.6" points="120.0,347.1 225.8,341.0 331.7,320.6 437.5,287.9 543.3,219.5 649.2,160.7 755.0,107.5"/>
+  <circle cx="120.0" cy="347.1" r="4" fill="#fbbf24"/>
+  <circle cx="225.8" cy="341.0" r="4" fill="#fbbf24"/>
+  <circle cx="331.7" cy="320.6" r="4" fill="#fbbf24"/>
+  <circle cx="437.5" cy="287.9" r="4" fill="#fbbf24"/>
+  <circle cx="543.3" cy="219.5" r="4" fill="#fbbf24"/>
+  <circle cx="649.2" cy="160.7" r="4" fill="#fbbf24"/>
+  <circle cx="755.0" cy="107.5" r="4" fill="#fbbf24"/>
+  <polyline fill="none" stroke="#f87171" stroke-width="2.6" points="120.0,345.9 225.8,338.4 331.7,318.5 437.5,284.8 543.3,199.0 649.2,154.9 755.0,95.8"/>
+  <circle cx="120.0" cy="345.9" r="4" fill="#f87171"/>
+  <text x="120.0" y="337.9" fill="#f87171" font-size="10" text-anchor="middle">18ms</text>
+  <circle cx="225.8" cy="338.4" r="4" fill="#f87171"/>
+  <text x="225.8" y="330.4" fill="#f87171" font-size="10" text-anchor="middle">33ms</text>
+  <circle cx="331.7" cy="318.5" r="4" fill="#f87171"/>
+  <text x="331.7" y="310.5" fill="#f87171" font-size="10" text-anchor="middle">73ms</text>
+  <circle cx="437.5" cy="284.8" r="4" fill="#f87171"/>
+  <text x="437.5" y="276.8" fill="#f87171" font-size="10" text-anchor="middle">140ms</text>
+  <circle cx="543.3" cy="199.0" r="4" fill="#f87171"/>
+  <text x="543.3" y="191.0" fill="#f87171" font-size="10" text-anchor="middle">312ms</text>
+  <circle cx="649.2" cy="154.9" r="4" fill="#f87171"/>
+  <text x="649.2" y="146.9" fill="#f87171" font-size="10" text-anchor="middle">400ms</text>
+  <circle cx="755.0" cy="95.8" r="4" fill="#f87171"/>
+  <text x="755.0" y="87.8" fill="#f87171" font-size="10" text-anchor="middle">518ms</text>
+  <rect x="150" y="389" width="12" height="12" fill="#38bdf8" rx="2"/>
+  <text x="168" y="399" fill="#f8fafc" font-size="12">Throughput (RPS)</text>
+  <rect x="310" y="389" width="12" height="12" fill="#4ade80" rx="2"/>
+  <text x="328" y="399" fill="#f8fafc" font-size="12">Latencia p50 (ms)</text>
+  <rect x="470" y="389" width="12" height="12" fill="#fbbf24" rx="2"/>
+  <text x="488" y="399" fill="#f8fafc" font-size="12">Latencia p95 (ms)</text>
+  <rect x="630" y="389" width="12" height="12" fill="#f87171" rx="2"/>
+  <text x="648" y="399" fill="#f8fafc" font-size="12">Latencia p99 (ms)</text>
+</svg>

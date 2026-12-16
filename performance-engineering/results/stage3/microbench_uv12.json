@@ -1,0 +1,55 @@
+{
+  "sync_blocking": {
+    "label": "Sync pbkdf2Sync x20 (main thread blocked)",
+    "elapsedMs": 2513.2,
+    "expectedTicks": 251,
+    "observedTicks": 0,
+    "elDelayP50Ms": 0,
+    "elDelayP95Ms": 0,
+    "elDelayMaxMs": 0
+  },
+  "async_libuv": {
+    "label": "Async pbkdf2 x20 (UV_THREADPOOL_SIZE=12)",
+    "elapsedMs": 3423.38,
+    "expectedTicks": 342,
+    "observedTicks": 338,
+    "elDelayP50Ms": 5.12,
+    "elDelayP95Ms": 5.33,
+    "elDelayMaxMs": 6.47
+  },
+  "worker_threads": {
+    "label": "Worker Threads x20 (pool of 6 workers)",
+    "elapsedMs": 3380.18,
+    "expectedTicks": 338,
+    "observedTicks": 333,
+    "elDelayP50Ms": 5.1,
+    "elDelayP95Ms": 5.48,
+    "elDelayMaxMs": 8.68
+  },
+  "json_serialization": [
+    {
+      "rowCount": 25,
+      "payloadKb": 4.05,
+      "avgStringifyMs": 0.039,
+      "maxTheoreticalRpsSingleThread": 25325.8
+    },
+    {
+      "rowCount": 500,
+      "payloadKb": 82.26,
+      "avgStringifyMs": 0.5,
+      "maxTheoreticalRpsSingleThread": 2001.9
+    },
+    {
+      "rowCount": 5000,
+      "payloadKb": 832.31,
+      "avgStringifyMs": 4.364,
+      "maxTheoreticalRpsSingleThread": 229.2
+    },
+    {
+      "rowCount": 25000,
+      "payloadKb": 4199.5,
+      "avgStringifyMs": 20.687,
+      "maxTheoreticalRpsSingleThread": 48.3
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/cache-benchmark.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 80 max VUs, 1m0s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 80 VUs (maxDuration: 30s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 80      89.685075/s
+    checks_succeeded...: 100.00% 80 out of 80
+    checks_failed......: 0.00%   0 out of 80
+
+    ✓ stampede 200
+
+    CUSTOM
+    cache_coalesced_ms.............: min=56.05ms avg=66.32ms med=65.5ms  p(90)=77.87ms  p(95)=78.12ms  p(99)=78.27ms  max=78.29ms 
+    cache_hit_ms...................: min=47.71ms avg=86.51ms med=82.77ms p(90)=109.58ms p(95)=112.31ms p(99)=115.22ms max=116.05ms
+    cache_miss_ms..................: min=55.04ms avg=55.04ms med=55.04ms p(90)=55.04ms  p(95)=55.04ms  p(99)=55.04ms  max=55.04ms 
+    x_cache_coalesced..............: 50    56.053172/s
+    x_cache_hits...................: 29    32.51084/s
+    x_cache_misses.................: 1     1.121063/s
+
+    HTTP
+    http_req_duration..............: min=47.71ms avg=79.85ms med=69.06ms p(90)=104.21ms p(95)=112.89ms p(99)=250.1ms  max=252.98ms
+      { expected_response:true }...: min=47.71ms avg=79.85ms med=69.06ms p(90)=104.21ms p(95)=112.89ms p(99)=250.1ms  max=252.98ms
+    http_req_failed................: 0.00% 0 out of 83
+    http_reqs......................: 83    93.048265/s
+
+    EXECUTION
+    iteration_duration.............: min=48.15ms avg=77.43ms med=69.88ms p(90)=104.71ms p(95)=108.13ms p(99)=135.74ms max=139.66ms
+    iterations.....................: 80    89.685075/s
+
+    NETWORK
+    data_received..................: 22 MB 24 MB/s
+    data_sent......................: 19 kB 22 kB/s
+
+
+
+
+running (0m00.9s), 00/80 VUs, 80 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 80 VUs  00.1s/30s  80/80 iters, 1 per VU

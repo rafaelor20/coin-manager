@@ -1,0 +1,116 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/cache-benchmark.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 50s max duration (incl. graceful stop):
+              * default: 50 looping VUs for 20s (gracefulStop: 30s)
+
+
+running (01.0s), 50/50 VUs, 453 complete and 0 interrupted iterations
+default   [   2% ] 50 VUs  00.3s/20s
+
+running (02.0s), 50/50 VUs, 2290 complete and 0 interrupted iterations
+default   [   7% ] 50 VUs  01.3s/20s
+
+running (03.0s), 50/50 VUs, 4234 complete and 0 interrupted iterations
+default   [  12% ] 50 VUs  02.3s/20s
+
+running (04.0s), 50/50 VUs, 6307 complete and 0 interrupted iterations
+default   [  17% ] 50 VUs  03.3s/20s
+
+running (05.0s), 50/50 VUs, 8272 complete and 0 interrupted iterations
+default   [  22% ] 50 VUs  04.3s/20s
+
+running (06.0s), 50/50 VUs, 10370 complete and 0 interrupted iterations
+default   [  27% ] 50 VUs  05.3s/20s
+
+running (07.0s), 50/50 VUs, 12563 complete and 0 interrupted iterations
+default   [  32% ] 50 VUs  06.3s/20s
+
+running (08.0s), 50/50 VUs, 14888 complete and 0 interrupted iterations
+default   [  37% ] 50 VUs  07.3s/20s
+
+running (09.0s), 50/50 VUs, 17193 complete and 0 interrupted iterations
+default   [  42% ] 50 VUs  08.3s/20s
+
+running (10.0s), 50/50 VUs, 19519 complete and 0 interrupted iterations
+default   [  47% ] 50 VUs  09.3s/20s
+
+running (11.0s), 50/50 VUs, 21844 complete and 0 interrupted iterations
+default   [  52% ] 50 VUs  10.3s/20s
+
+running (12.0s), 50/50 VUs, 24218 complete and 0 interrupted iterations
+default   [  57% ] 50 VUs  11.3s/20s
+
+running (13.0s), 50/50 VUs, 26769 complete and 0 interrupted iterations
+default   [  62% ] 50 VUs  12.3s/20s
+
+running (14.0s), 50/50 VUs, 29213 complete and 0 interrupted iterations
+default   [  67% ] 50 VUs  13.3s/20s
+
+running (15.0s), 50/50 VUs, 31675 complete and 0 interrupted iterations
+default   [  72% ] 50 VUs  14.3s/20s
+
+running (16.0s), 50/50 VUs, 34049 complete and 0 interrupted iterations
+default   [  77% ] 50 VUs  15.3s/20s
+
+running (17.0s), 50/50 VUs, 36374 complete and 0 interrupted iterations
+default   [  82% ] 50 VUs  16.3s/20s
+
+running (18.0s), 50/50 VUs, 38651 complete and 0 interrupted iterations
+default   [  87% ] 50 VUs  17.3s/20s
+
+running (19.0s), 50/50 VUs, 41167 complete and 0 interrupted iterations
+default   [  92% ] 50 VUs  18.3s/20s
+
+running (20.0s), 50/50 VUs, 43507 complete and 0 interrupted iterations
+default   [  97% ] 50 VUs  19.3s/20s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 45299   2186.986723/s
+    checks_succeeded...: 100.00% 45299 out of 45299
+    checks_failed......: 0.00%   0 out of 45299
+
+    ✓ read 200
+    ✓ write 201
+
+    CUSTOM
+    cache_coalesced_ms.............: min=1.09ms   avg=31.4ms  med=31.31ms p(90)=51.39ms p(95)=56.45ms p(99)=68.02ms max=162.29ms
+    cache_hit_ms...................: min=245.76µs avg=3.73ms  med=3.3ms   p(90)=6.88ms  p(95)=7.97ms  p(99)=10.71ms max=111.65ms
+    cache_miss_ms..................: min=13.28ms  avg=49.72ms med=49.24ms p(90)=64.62ms p(95)=69.05ms p(99)=83.21ms max=109.91ms
+    x_cache_bypass.................: 4480   216.289554/s
+    x_cache_coalesced..............: 16715  806.98212/s
+    x_cache_hits...................: 22571  1089.703466/s
+    x_cache_misses.................: 1533   74.011582/s
+
+    HTTP
+    http_req_duration..............: min=245.76µs avg=21.96ms med=8.35ms  p(90)=58.01ms p(95)=69.94ms p(99)=87.08ms max=232.31ms
+      { expected_response:true }...: min=245.76µs avg=21.96ms med=8.35ms  p(90)=58.01ms p(95)=69.94ms p(99)=87.08ms max=232.31ms
+    http_req_failed................: 0.00%  0 out of 45302
+    http_reqs......................: 45302  2187.131559/s
+
+    EXECUTION
+    iteration_duration.............: min=320.9µs  avg=22.07ms med=8.47ms  p(90)=58.13ms p(95)=70.08ms p(99)=87.2ms  max=162.86ms
+    iterations.....................: 45299  2186.986723/s
+    vus............................: 50     min=50         max=50
+    vus_max........................: 50     min=50         max=50
+
+    NETWORK
+    data_received..................: 1.1 GB 51 MB/s
+    data_sent......................: 12 MB  581 kB/s
+
+
+
+
+running (20.7s), 00/50 VUs, 45299 complete and 0 interrupted iterations
+default ✓ [ 100% ] 50 VUs  20s

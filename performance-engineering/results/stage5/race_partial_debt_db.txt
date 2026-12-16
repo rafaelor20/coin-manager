@@ -1,0 +1,5 @@
+       test        |  id   | actual_remaining_amount | paid | expected_remaining_amount | tx_count | total_tx_amount 
+-------------------+-------+-------------------------+------+---------------------------+----------+-----------------
+ PARTIAL_DEBT_RACE | 40073 |                     500 | f    |                         0 |       10 |           -1000
+(1 row)
+

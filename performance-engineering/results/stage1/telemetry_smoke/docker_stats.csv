@@ -1,0 +1,8 @@
+timestamp,container,cpu_perc,mem_usage,mem_perc,net_io,block_io,pids
+2026-12-14T12:24:59Z,perf_frontend,1.02%,11.21MiB / 46.96GiB,0.02%,269kB / 275kB,291kB / 0B,13
+2026-12-14T12:24:59Z,perf_node,31.82%,71.96MiB / 46.96GiB,0.15%,490kB / 220kB,18MB / 0B,36
+2026-12-14T12:24:59Z,perf_postgres,2.48%,60.31MiB / 46.96GiB,0.13%,170kB / 206kB,9.91MB / 107MB,10
+2026-12-14T12:25:03Z,perf_k6,0.00%,0B / 0B,0.00%,0B / 0B,0B / 0B,0
+2026-12-14T12:25:03Z,perf_frontend,0.00%,10.36MiB / 46.96GiB,0.02%,299kB / 306kB,291kB / 0B,13
+2026-12-14T12:25:03Z,perf_node,0.00%,73.05MiB / 46.96GiB,0.15%,596kB / 354kB,18MB / 0B,36
+2026-12-14T12:25:03Z,perf_postgres,0.02%,59.88MiB / 46.96GiB,0.12%,179kB / 224kB,9.91MB / 108MB,10

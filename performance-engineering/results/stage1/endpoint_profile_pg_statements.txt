@@ -1,0 +1,19 @@
+ calls | total_ms  | mean_ms | max_ms  |  rows  |                                                query                                                 
+-------+-----------+---------+---------+--------+------------------------------------------------------------------------------------------------------
+  1107 | 108165.16 |  97.710 | 582.784 |   1107 | UPDATE "public"."Debt" SET "amount" = $1 WHERE ("public"."Debt"."id" IN ($2) AND ("public"."Debt"."i
+  3809 |    422.71 |   0.111 |   1.966 |   3809 | INSERT INTO "public"."Transaction" ("userId","entity","description","amount","createdAt") VALUES ($1
+ 16262 |    236.88 |   0.015 |   0.144 |  16262 | SELECT "public"."Session"."id", "public"."Session"."userId", "public"."Session"."token", "public"."S
+  4169 |    176.13 |   0.042 |   0.241 | 105616 | SELECT "public"."Credit"."id", "public"."Credit"."userId", "public"."Credit"."description", "public"
+  3809 |    152.86 |   0.040 |   0.537 |   3809 | SELECT "public"."Transaction"."id", "public"."Transaction"."userId", "public"."Transaction"."entity"
+  4017 |    136.96 |   0.034 |   0.610 |   4017 | SELECT 1 FROM ONLY "public"."User" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x
+  3466 |    134.85 |   0.039 |   0.120 |  88730 | SELECT "public"."Transaction"."id", "public"."Transaction"."userId", "public"."Transaction"."entity"
+  3810 |    130.77 |   0.034 |   0.722 |   3810 | SELECT "public"."User"."id", "public"."User"."password", "public"."User"."email", "public"."User"."c
+  2115 |     91.16 |   0.043 |   0.139 |  47375 | SELECT "public"."Credit"."id", "public"."Credit"."userId", "public"."Credit"."description", "public"
+  2214 |     60.47 |   0.027 |   0.091 |   2214 | SELECT "public"."Debt"."id", "public"."Debt"."userId", "public"."Debt"."description", "public"."Debt
+  1108 |     32.45 |   0.029 |   0.270 |   1108 | SELECT "public"."Debt"."id", "public"."Debt"."userId", "public"."Debt"."description", "public"."Debt
+   207 |     28.31 |   0.137 |   0.365 |    207 | INSERT INTO "public"."Session" ("userId","token","createdAt") VALUES ($1,$2,$3) RETURNING "public"."
+  1107 |     27.90 |   0.025 |   0.090 |   1107 | SELECT "public"."Debt"."id" FROM "public"."Debt" WHERE ("public"."Debt"."id" = $1 AND $2=$3)
+   207 |      7.85 |   0.038 |   0.098 |    207 | SELECT "public"."User"."id", "public"."User"."email", "public"."User"."password" FROM "public"."User
+   207 |      5.62 |   0.027 |   0.093 |    207 | SELECT "public"."Session"."id", "public"."Session"."userId", "public"."Session"."token", "public"."S
+(15 rows)
+

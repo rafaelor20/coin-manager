@@ -1,0 +1,16 @@
+ calls | total_ms | mean_ms | max_ms |  rows  | shared_blks_hit | shared_blks_read |                                           query                                            
+-------+----------+---------+--------+--------+-----------------+------------------+--------------------------------------------------------------------------------------------
+   868 |   204.37 |   0.235 |  2.416 | 167754 |            4350 |                0 | SELECT "public"."Transaction"."id", "public"."Transaction"."userId", "public"."Transaction
+  2930 |    85.84 |   0.029 |  0.205 |   2930 |           11720 |                0 | SELECT "public"."Session"."id", "public"."Session"."userId", "public"."Session"."token", "
+   714 |    32.30 |   0.045 |  3.366 |  15928 |            2142 |                0 | SELECT "public"."Credit"."id", "public"."Credit"."userId", "public"."Credit"."description"
+   728 |    28.53 |   0.039 |  0.898 |  15035 |            2184 |                0 | SELECT "public"."Debt"."id", "public"."Debt"."userId", "public"."Debt"."description", "pub
+   620 |    24.70 |   0.040 |  0.173 |  14880 |            1860 |                0 | SELECT "public"."Debt"."id", "public"."Debt"."userId", "public"."Debt"."description", "pub
+     3 |     1.65 |   0.551 |  1.151 |      3 |             121 |                0 | INSERT INTO "public"."Session" ("userId","token","createdAt") VALUES ($1,$2,$3) RETURNING 
+     3 |     0.17 |   0.055 |  0.063 |      3 |              15 |                0 | SELECT $2 FROM ONLY "public"."User" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE O
+     3 |     0.14 |   0.046 |  0.058 |      3 |               9 |                0 | SELECT "public"."User"."id", "public"."User"."email", "public"."User"."password" FROM "pub
+     3 |     0.11 |   0.036 |  0.046 |      3 |               9 |                0 | SELECT "public"."Session"."id", "public"."Session"."userId", "public"."Session"."token", "
+     1 |     0.00 |   0.005 |  0.005 |      1 |               0 |                0 | SELECT $1
+     3 |     0.00 |   0.001 |  0.001 |      0 |               0 |                0 | BEGIN
+     3 |     0.00 |   0.001 |  0.001 |      0 |               0 |                0 | COMMIT
+(12 rows)
+

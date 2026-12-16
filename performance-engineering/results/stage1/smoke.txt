@@ -1,0 +1,70 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/smoke.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 5 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  40% ] 1 VUs  00m01.0s/10m0s  2/5 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    http_req_failed
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 65      39.494831/s
+    checks_succeeded...: 100.00% 65 out of 65
+    checks_failed......: 0.00%   0 out of 65
+
+    ✓ health 200
+    ✓ sign-in 200
+    ✓ has token
+    ✓ historic 200
+    ✓ debts 200
+    ✓ debts/all 200
+    ✓ credits 200
+    ✓ credits/all 200
+    ✓ store tx 201
+    ✓ delete tx 200
+    ✓ store credit 201
+    ✓ get credit 200
+    ✓ delete credit 200
+
+    HTTP
+    http_req_duration..............: min=705.39µs avg=27.18ms  med=9.42ms   p(90)=16.8ms   p(95)=228.8ms  p(99)=234.63ms max=234.98ms
+      { expected_response:true }...: min=705.39µs avg=27.18ms  med=9.42ms   p(90)=16.8ms   p(95)=228.8ms  p(99)=234.63ms max=234.98ms
+    http_req_failed................: 0.00%  0 out of 60
+    http_reqs......................: 60     36.456767/s
+
+    EXECUTION
+    iteration_duration.............: min=302.08ms avg=329.11ms med=329.23ms p(90)=346.13ms p(95)=351.36ms p(99)=355.54ms max=356.59ms
+    iterations.....................: 5      3.038064/s
+    vus............................: 1      min=1       max=1
+    vus_max........................: 1      min=1       max=1
+
+    NETWORK
+    data_received..................: 105 kB 64 kB/s
+    data_sent......................: 15 kB  9.2 kB/s
+
+
+
+
+running (00m01.6s), 0/1 VUs, 5 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m01.6s/10m0s  5/5 shared iters

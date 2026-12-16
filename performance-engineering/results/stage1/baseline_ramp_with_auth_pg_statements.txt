@@ -1,0 +1,19 @@
+ calls | total_ms | mean_ms | max_ms |  rows   |                                                query                                                 
+-------+----------+---------+--------+---------+------------------------------------------------------------------------------------------------------
+  2384 |  5005.14 |   2.099 | 10.806 | 4416925 | SELECT "public"."Transaction"."id", "public"."Transaction"."userId", "public"."Transaction"."entity"
+ 10088 |   657.28 |   0.065 |  0.505 |   10088 | SELECT "public"."Session"."id", "public"."Session"."userId", "public"."Session"."token", "public"."S
+  1159 |   130.64 |   0.113 |  0.249 |    1159 | INSERT INTO "public"."Transaction" ("userId","entity","description","amount","createdAt") VALUES ($1
+  2352 |   100.39 |   0.043 |  0.268 |   49460 | SELECT "public"."Debt"."id", "public"."Debt"."userId", "public"."Debt"."description", "public"."Debt
+  1829 |    80.39 |   0.044 |  0.171 |   40845 | SELECT "public"."Credit"."id", "public"."Credit"."userId", "public"."Credit"."description", "public"
+   480 |    63.26 |   0.132 |  0.438 |     480 | INSERT INTO "public"."Session" ("userId","token","createdAt") VALUES ($1,$2,$3) RETURNING "public"."
+  1639 |    54.51 |   0.033 |  0.091 |    1639 | SELECT $2 FROM ONLY "public"."User" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x
+  1205 |    52.49 |   0.044 |  0.143 |   29349 | SELECT "public"."Debt"."id", "public"."Debt"."userId", "public"."Debt"."description", "public"."Debt
+  1159 |    43.37 |   0.037 |  0.199 |    1159 | SELECT "public"."User"."id", "public"."User"."password", "public"."User"."email", "public"."User"."c
+  1159 |    29.55 |   0.026 |  0.092 |    1159 | SELECT "public"."Transaction"."id", "public"."Transaction"."userId", "public"."Transaction"."entity"
+   480 |    17.96 |   0.037 |  0.273 |     480 | SELECT "public"."User"."id", "public"."User"."email", "public"."User"."password" FROM "public"."User
+   480 |    11.73 |   0.024 |  0.102 |     480 | SELECT "public"."Session"."id", "public"."Session"."userId", "public"."Session"."token", "public"."S
+  1639 |     1.68 |   0.001 |  0.006 |       0 | BEGIN
+  1639 |     1.01 |   0.001 |  0.004 |       0 | COMMIT
+    85 |     0.55 |   0.006 |  0.012 |      85 | SELECT $1
+(15 rows)
+

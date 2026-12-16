@@ -1,0 +1,62 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/cache-benchmark.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 80 max VUs, 1m0s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 80 VUs (maxDuration: 30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 80/80 VUs, 0 complete and 0 interrupted iterations
+burst   [   0% ] 80 VUs  00.3s/30s  00/80 iters, 1 per VU
+
+running (0m02.0s), 57/80 VUs, 23 complete and 0 interrupted iterations
+burst   [  29% ] 80 VUs  01.3s/30s  23/80 iters, 1 per VU
+
+running (0m03.0s), 41/80 VUs, 39 complete and 0 interrupted iterations
+burst   [  49% ] 80 VUs  02.3s/30s  39/80 iters, 1 per VU
+
+running (0m04.0s), 17/80 VUs, 63 complete and 0 interrupted iterations
+burst   [  79% ] 80 VUs  03.3s/30s  63/80 iters, 1 per VU
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 80      18.493347/s
+    checks_succeeded...: 100.00% 80 out of 80
+    checks_failed......: 0.00%   0 out of 80
+
+    ✓ stampede 200
+
+    CUSTOM
+    cache_miss_ms..................: min=466.17ms avg=2.22s med=2.45s p(90)=3.58s p(95)=3.58s p(99)=3.58s max=3.58s
+    x_cache_misses.................: 80    18.493347/s
+
+    HTTP
+    http_req_duration..............: min=234.98ms avg=2.14s med=2.18s p(90)=3.58s p(95)=3.58s p(99)=3.58s max=3.58s
+      { expected_response:true }...: min=234.98ms avg=2.14s med=2.18s p(90)=3.58s p(95)=3.58s p(99)=3.58s max=3.58s
+    http_req_failed................: 0.00% 0 out of 83
+    http_reqs......................: 83    19.186848/s
+
+    EXECUTION
+    iteration_duration.............: min=468.69ms avg=2.22s med=2.45s p(90)=3.58s p(95)=3.58s p(99)=3.6s  max=3.6s 
+    iterations.....................: 80    18.493347/s
+    vus............................: 17    min=17      max=80
+    vus_max........................: 80    min=80      max=80
+
+    NETWORK
+    data_received..................: 22 MB 5.0 MB/s
+    data_sent......................: 19 kB 4.4 kB/s
+
+
+
+
+running (0m04.3s), 00/80 VUs, 80 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 80 VUs  03.6s/30s  80/80 iters, 1 per VU

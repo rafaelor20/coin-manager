@@ -1,0 +1,48 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/concurrency-race.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 1m0s max duration (incl. graceful stop):
+              * race: 1 iterations for each of 10 VUs (maxDuration: 30s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10      185.26744/s
+    checks_succeeded...: 100.00% 10 out of 10
+    checks_failed......: 0.00%   0 out of 10
+
+    ✓ responded
+
+    CUSTOM
+    idem_replayed..................: 9      166.740696/s
+    status_200.....................: 10     185.26744/s
+
+    HTTP
+    http_req_duration..............: avg=47.99ms min=28.94ms med=50.33ms max=52.27ms p(90)=52.09ms p(95)=52.18ms
+      { expected_response:true }...: avg=47.99ms min=28.94ms med=50.33ms max=52.27ms p(90)=52.09ms p(95)=52.18ms
+    http_req_failed................: 0.00%  0 out of 10
+    http_reqs......................: 10     185.26744/s
+
+    EXECUTION
+    iteration_duration.............: avg=49.12ms min=30.37ms med=51.52ms max=53.42ms p(90)=53.14ms p(95)=53.28ms
+    iterations.....................: 10     185.26744/s
+
+    NETWORK
+    data_received..................: 5.3 kB 98 kB/s
+    data_sent......................: 3.3 kB 62 kB/s
+
+
+
+
+running (0m00.1s), 00/10 VUs, 10 complete and 0 interrupted iterations
+race ✓ [ 100% ] 10 VUs  00.1s/30s  10/10 iters, 1 per VU

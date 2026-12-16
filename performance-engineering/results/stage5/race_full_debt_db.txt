@@ -1,0 +1,5 @@
+         test         |  id   | amount | paid | actual_tx_count | expected_tx_count | actual_total_debited | expected_total_debited 
+----------------------+-------+--------+------+-----------------+-------------------+----------------------+------------------------
+ FULL_DEBT_DOUBLE_PAY | 40074 |    500 | t    |              10 |                 1 |                -5000 |                   -500
+(1 row)
+

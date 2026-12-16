@@ -1,0 +1,16 @@
+ pid  | state  | wait_event_type |  wait_event   | xact_sec |   locktype    |       mode       | granted |                                 query                                  
+------+--------+-----------------+---------------+----------+---------------+------------------+---------+------------------------------------------------------------------------
+ 3135 | active | Lock            | transactionid |     0.51 | transactionid | ShareLock        | f       | UPDATE "Debt" SET amount = amount WHERE id = 1;
+ 3128 | active | Timeout         | PgSleep       |     1.01 | relation      | RowExclusiveLock | t       | BEGIN; UPDATE "Debt" SET amount = amount WHERE id = 1; SELECT pg_sleep
+ 3128 | active | Timeout         | PgSleep       |     1.01 | relation      | RowExclusiveLock | t       | BEGIN; UPDATE "Debt" SET amount = amount WHERE id = 1; SELECT pg_sleep
+ 3128 | active | Timeout         | PgSleep       |     1.01 | virtualxid    | ExclusiveLock    | t       | BEGIN; UPDATE "Debt" SET amount = amount WHERE id = 1; SELECT pg_sleep
+ 3128 | active | Timeout         | PgSleep       |     1.01 | relation      | RowExclusiveLock | t       | BEGIN; UPDATE "Debt" SET amount = amount WHERE id = 1; SELECT pg_sleep
+ 3128 | active | Timeout         | PgSleep       |     1.01 | transactionid | ExclusiveLock    | t       | BEGIN; UPDATE "Debt" SET amount = amount WHERE id = 1; SELECT pg_sleep
+ 3135 | active | Lock            | transactionid |     0.51 | relation      | RowExclusiveLock | t       | UPDATE "Debt" SET amount = amount WHERE id = 1;
+ 3135 | active | Lock            | transactionid |     0.51 | virtualxid    | ExclusiveLock    | t       | UPDATE "Debt" SET amount = amount WHERE id = 1;
+ 3135 | active | Lock            | transactionid |     0.51 | relation      | RowExclusiveLock | t       | UPDATE "Debt" SET amount = amount WHERE id = 1;
+ 3135 | active | Lock            | transactionid |     0.51 | tuple         | ExclusiveLock    | t       | UPDATE "Debt" SET amount = amount WHERE id = 1;
+ 3135 | active | Lock            | transactionid |     0.51 | transactionid | ExclusiveLock    | t       | UPDATE "Debt" SET amount = amount WHERE id = 1;
+ 3135 | active | Lock            | transactionid |     0.51 | relation      | RowExclusiveLock | t       | UPDATE "Debt" SET amount = amount WHERE id = 1;
+(12 rows)
+

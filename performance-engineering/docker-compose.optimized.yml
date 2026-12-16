@@ -1,0 +1,64 @@
+name: coin-manager-perf
+
+services:
+  redis:
+    image: redis:7-alpine
+    pull_policy: if_not_present
+    container_name: perf_redis
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    ports:
+      - "16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  gateway:
+    image: node:20-alpine
+    pull_policy: if_not_present
+    container_name: perf_gateway
+    depends_on:
+      redis:
+        condition: service_healthy
+      node:
+        condition: service_healthy
+    ports:
+      - "18081:8081"
+    volumes:
+      - ./experimental-gateway:/gateway:ro
+    environment:
+      - GATEWAY_PORT=8081
+      - UPSTREAM_HOST=${GW_UPSTREAM_HOST:-node}
+      - UPSTREAM_PORT=${GW_UPSTREAM_PORT:-5000}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - ENABLE_CACHE=${GW_ENABLE_CACHE:-true}
+      - CACHE_TTL_SEC=${GW_CACHE_TTL_SEC:-30}
+      - STAMPEDE_LOCK=${GW_STAMPEDE_LOCK:-true}
+      - INVALIDATE_ON_WRITE=${GW_INVALIDATE_ON_WRITE:-true}
+      - ENABLE_IDEMPOTENCY=${GW_ENABLE_IDEMPOTENCY:-true}
+      - ENABLE_RESILIENCE=${GW_ENABLE_RESILIENCE:-true}
+      - UPSTREAM_TIMEOUT_MS=${GW_TIMEOUT_MS:-2500}
+      - MAX_RETRIES=${GW_MAX_RETRIES:-2}
+      - CB_FAILURE_THRESHOLD=${GW_CB_THRESHOLD:-5}
+      - CB_RESET_MS=${GW_CB_RESET_MS:-5000}
+    command: ["node", "/gateway/server.js"]
+
+  nginx_opt:
+    image: nginx:mainline-alpine
+    pull_policy: if_not_present
+    container_name: perf_nginx_opt
+    depends_on:
+      - gateway
+    ports:
+      - "18082:80"
+    volumes:
+      - ./experimental-gateway/nginx-optimized.conf:/etc/nginx/conf.d/default.conf:ro
+
+  node:
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5000/health || exit 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
