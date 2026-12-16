@@ -56,6 +56,6 @@ else
     ./gradlew assembleDebug --no-daemon -Duser.home=/tmp/android-home
 fi
 
-APK_PATH="${FRONTEND_DIR}/android/app/build/outputs/apk/debug/app-debug.apk"
+APK_PATH="${FRONTEND_DIR}/android/app/build/outputs/apk/debug/coin-manager-debug.apk"
 echo "==> APK generated at: ${APK_PATH}"
 ls -lh "${APK_PATH}"

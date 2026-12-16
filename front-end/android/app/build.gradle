@@ -1,5 +1,9 @@
 apply plugin: 'com.android.application'
 
+base {
+    archivesName.set("coin-manager")
+}
+
 android {
     namespace "com.coinmanager.app"
     compileSdk rootProject.ext.compileSdkVersion
